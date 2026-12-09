@@ -1,0 +1,93 @@
+{
+  "model_version": "sentiment-en-v2",
+  "task": "general_sentiment",
+  "language": "en",
+  "classes": [
+    "negative",
+    "positive"
+  ],
+  "rows": 2979,
+  "partitions": {
+    "train": 1787,
+    "calibration": 596,
+    "test": 596
+  },
+  "accuracy": 0.8271812080536913,
+  "macro_f1": 0.8268765986728372,
+  "log_loss": 0.3785369496270235,
+  "classification_report": {
+    "negative": {
+      "precision": 0.8274760383386581,
+      "recall": 0.8409090909090909,
+      "f1-score": 0.8341384863123994,
+      "support": 308.0
+    },
+    "positive": {
+      "precision": 0.8268551236749117,
+      "recall": 0.8125,
+      "f1-score": 0.819614711033275,
+      "support": 288.0
+    },
+    "accuracy": 0.8271812080536913,
+    "macro avg": {
+      "precision": 0.8271655810067848,
+      "recall": 0.8267045454545454,
+      "f1-score": 0.8268765986728372,
+      "support": 596.0
+    },
+    "weighted avg": {
+      "precision": 0.8271759990380558,
+      "recall": 0.8271812080536913,
+      "f1-score": 0.8271202861775204,
+      "support": 596.0
+    }
+  },
+  "algorithm": "Character TF-IDF + balanced logistic regression + held-out sigmoid calibration",
+  "validation_status": "public_benchmark_only",
+  "clinical_validation": false,
+  "abstention_threshold": 0.6,
+  "training_domains": [
+    "uci_english"
+  ],
+  "input_provenance": [
+    {
+      "id": "uci_english",
+      "file": "english.zip",
+      "license": "CC-BY-4.0",
+      "citation": "https://doi.org/10.24432/C57604",
+      "url": "https://archive.ics.uci.edu/static/public/331/sentiment+labelled+sentences.zip",
+      "annotation": "Published positive/negative general reviews; no neutral or clinical labels",
+      "sha256": "afc26626d710899948693e1a61405dce197f57ffa719fa1130d346b4cc095343",
+      "bytes": 84188,
+      "clinical_labels": false
+    },
+    {
+      "id": "uci_roman_urdu",
+      "file": "roman_urdu.zip",
+      "license": "CC-BY-4.0",
+      "citation": "https://doi.org/10.24432/C58325",
+      "url": "https://archive.ics.uci.edu/static/public/458/roman+urdu+data+set.zip",
+      "annotation": "General sentiment comments; not postpartum distress",
+      "sha256": "78e7cd1d7b0dc8e960a52c9151fc3114c70a3809111d3421581bbad931a6f5a8",
+      "bytes": 1628491,
+      "clinical_labels": false
+    },
+    {
+      "id": "urdu_multidomain",
+      "file": "urdu.csv",
+      "license": "CC0-1.0",
+      "citation": "https://huggingface.co/datasets/umar178/UrduMultiDomainClassification",
+      "url": "https://huggingface.co/datasets/umar178/UrduMultiDomainClassification/resolve/da5a04db5f68457204b3ced9caa457a26bbd9d48/Dataset%20-%20Sheet1.csv",
+      "annotation": "Uploader-declared sentiment; annotation methodology not documented. Research only, requires human audit",
+      "sha256": "278ff502b8071dabba10472b213b81c9d7eecfa8c6443de179cd075980a92041",
+      "bytes": 3900436,
+      "clinical_labels": false
+    }
+  ],
+  "limitations": [
+    "No postpartum/clinical distress labels or independent author identities.",
+    "Public corpus accuracy is not journal/chat accuracy.",
+    "Urdu-source annotation methodology is not documented; requires independent human audit.",
+    "English corpus has no neutral class; uncertainty is abstention, not a trained neutral label."
+  ]
+}

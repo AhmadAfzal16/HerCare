@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 
-import '../../../core/theme/app_colors.dart';
-import '../../../core/theme/theme_ext.dart';
 import '../../../core/theme/app_text_styles.dart';
 
 /// Navigation buttons for the onboarding wizard.
@@ -43,11 +41,12 @@ class OnboardingNavButtons extends StatelessWidget {
       child: Row(
         textDirection: isUrdu ? TextDirection.rtl : TextDirection.ltr,
         children: [
-          // Back button (always visible)
+          // The first step follows account creation, so going backwards would
+          // expose stale registration credentials and is intentionally disabled.
           SizedBox(
             height: 54,
             child: OutlinedButton(
-              onPressed: onBack,
+              onPressed: _isFirstStep || isSubmitting ? null : onBack,
               style: OutlinedButton.styleFrom(
                 minimumSize: const Size(54, 54),
                 maximumSize: const Size(54, 54),
@@ -55,8 +54,8 @@ class OnboardingNavButtons extends StatelessWidget {
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(16),
                 ),
-                side:
-                    BorderSide(color: stepColor.withOpacity(0.5), width: 1.5),
+                side: BorderSide(
+                    color: stepColor.withValues(alpha: 0.5), width: 1.5),
               ),
               child: Icon(
                 isUrdu
@@ -73,17 +72,17 @@ class OnboardingNavButtons extends StatelessWidget {
           Expanded(
             child: AnimatedContainer(
               duration: const Duration(milliseconds: 300),
-              height: 54,
+              constraints: const BoxConstraints(minHeight: 54),
               decoration: BoxDecoration(
                 gradient: LinearGradient(
-                  colors: [stepColor, stepColor.withOpacity(0.75)],
+                  colors: [stepColor, stepColor.withValues(alpha: 0.75)],
                   begin: Alignment.centerLeft,
                   end: Alignment.centerRight,
                 ),
                 borderRadius: BorderRadius.circular(16),
                 boxShadow: [
                   BoxShadow(
-                    color: stepColor.withOpacity(0.35),
+                    color: stepColor.withValues(alpha: 0.35),
                     blurRadius: 16,
                     offset: const Offset(0, 6),
                   ),
@@ -119,12 +118,17 @@ class OnboardingNavButtons extends StatelessWidget {
                             isUrdu ? TextDirection.rtl : TextDirection.ltr,
                         children: [
                           if (isUrdu) ...[
-                            Text(
-                              _nextLabel,
-                              style: AppTextStyles.urduLabel.copyWith(
-                                color: Colors.white,
-                                fontWeight: FontWeight.w600,
-                                height: 1.4,
+                            Flexible(
+                              child: Text(
+                                _nextLabel,
+                                maxLines: 2,
+                                overflow: TextOverflow.ellipsis,
+                                textAlign: TextAlign.center,
+                                style: AppTextStyles.urduLabel.copyWith(
+                                  color: Colors.white,
+                                  fontWeight: FontWeight.w600,
+                                  height: 1.2,
+                                ),
                               ),
                             ),
                             const SizedBox(width: 8),
@@ -135,7 +139,12 @@ class OnboardingNavButtons extends StatelessWidget {
                               size: 18,
                             ),
                           ] else ...[
-                            Text(_nextLabel),
+                            Flexible(
+                              child: Text(_nextLabel,
+                                  maxLines: 2,
+                                  overflow: TextOverflow.ellipsis,
+                                  textAlign: TextAlign.center),
+                            ),
                             const SizedBox(width: 8),
                             Icon(
                               _isLastStep

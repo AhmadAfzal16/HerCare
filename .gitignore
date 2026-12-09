@@ -6,6 +6,7 @@
 .pub-cache/
 .pub/
 build/
+/.local-run/
 *.g.dart
 *.freezed.dart
 
@@ -26,3 +27,22 @@ hercare_backend/.env
 # ─── OS ──────────────────────────────────────────────────────────────────────
 .DS_Store
 Thumbs.db
+
+# Local IDE, mobile credentials, and generated files
+.idea/
+.vscode/
+*.iml
+.env.*
+!.env.example
+**/google-services.json
+**/GoogleService-Info.plist
+**/key.properties
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.pem
+*.key
+.gradle/
+.kotlin/
+.cxx/

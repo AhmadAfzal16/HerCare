@@ -1,22 +1,27 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/theme_ext.dart';
 import '../../core/theme/app_text_styles.dart';
 import '../../providers/language_provider.dart';
+import '../../providers/auth_provider.dart';
+import '../../providers/risk_provider.dart';
 import 'widgets/home_header.dart';
 import 'widgets/mood_hero_card.dart';
 import 'widgets/wellbeing_grid.dart';
 import 'widgets/epds_prompt_card.dart';
 import 'widgets/quick_actions_row.dart';
 import 'widgets/guardian_card.dart';
-import 'widgets/daily_verse_card.dart';
+import '../../core/routing/app_router.dart';
+import '../content/content_for_you_card.dart';
 
-import '../epds/epds_screen.dart';
+import '../epds/tests_screen.dart';
 import '../hum_raaz/hum_raaz_screen.dart';
 import '../wellbeing/wellbeing_screen.dart';
 import '../profile/profile_screen.dart';
+import '../community/community_screen.dart';
 
 /// Home Dashboard — main hub after login.
 ///
@@ -26,7 +31,7 @@ import '../profile/profile_screen.dart';
 ///   3. EPDS Prompt Card    — weekly screening CTA
 ///   4. Quick Actions Row   — breathe, journal, chatbot, crisis
 ///   5. Guardian Card       — connected spouse/guardian status
-///   6. Daily Verse Card    — Quranic ayah + Urdu translation
+///   6. For You feed        — live, reviewed server content and optional verses
 ///
 /// Bottom Nav: Home | Screening | Chat | Wellbeing | Profile
 class HomeScreen extends StatefulWidget {
@@ -38,15 +43,26 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   int _navIndex = 0;
+  final Set<int> _visitedTabs = {0};
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback(
+      (_) {
+        if (mounted) context.read<RiskProvider>().syncIfDue();
+      },
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
     final isUrdu = context.watch<LanguageProvider>().isUrdu;
 
     final List<Widget> pages = [
-      const _HomeDashboardView(),
-      const EpdsScreen(hideBackButton: true),
-      const HumRaazScreen(),
+      _HomeDashboardView(active: _navIndex == 0),
+      TestsScreen(embedded: true, active: _navIndex == 1),
+      HumRaazScreen(key: ValueKey(context.watch<AuthProvider>().user?.id)),
       const WellbeingScreen(hideBackButton: true),
       const ProfileScreen(),
     ];
@@ -55,40 +71,57 @@ class _HomeScreenState extends State<HomeScreen> {
       backgroundColor: context.hcBg,
       body: IndexedStack(
         index: _navIndex,
-        children: pages,
+        children: [
+          for (var i = 0; i < pages.length; i++)
+            // Dispose private bot state on tab exit; server history is retained.
+            (i == 2 ? _navIndex == 2 : _visitedTabs.contains(i))
+                ? pages[i]
+                : const SizedBox.shrink(),
+        ],
       ),
       bottomNavigationBar: _BottomNav(
         currentIndex: _navIndex,
         isUrdu: isUrdu,
-        onTap: (i) => setState(() => _navIndex = i),
+        onTap: (i) => setState(() {
+          _visitedTabs.add(i);
+          _navIndex = i;
+        }),
       ),
     );
   }
 }
 
 class _HomeDashboardView extends StatelessWidget {
-  const _HomeDashboardView();
+  const _HomeDashboardView({required this.active});
+  final bool active;
 
   @override
   Widget build(BuildContext context) {
+    const gap = SizedBox(height: 28);
     return Scaffold(
       backgroundColor: context.hcBg,
       appBar: const HomeHeader(),
       body: ListView(
         physics: const BouncingScrollPhysics(),
-        padding: const EdgeInsets.only(bottom: 24),
-        children: const [
-          MoodHeroCard(),
-          SizedBox(height: 24),
-          WellbeingGrid(),
-          SizedBox(height: 24),
-          EpdsPromptCard(),
-          SizedBox(height: 24),
-          QuickActionsRow(),
-          SizedBox(height: 24),
-          GuardianCard(),
-          SizedBox(height: 24),
-          DailyVerseCard(),
+        padding: const EdgeInsets.only(bottom: 32),
+        children: [
+          const MoodHeroCard(),
+          gap,
+          const QuickActionsRow(),
+          gap,
+          const WellbeingGrid(),
+          gap,
+          Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 20),
+              child: ContentForYouCard(
+                  active: active,
+                  onOpen: () => context.push(AppRoutes.content))),
+          gap,
+          const EpdsPromptCard(),
+          gap,
+          const GuardianCard(),
+          const SizedBox(height: 16),
+          const CommunityEntryCard(),
         ],
       ),
     );
@@ -110,110 +143,107 @@ class _BottomNav extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final items = [
+    const items = [
       _NavItem(
-        icon: Icons.home_rounded,
+        icon: Icons.home_outlined,
+        activeIcon: Icons.home_rounded,
         labelEn: 'Home',
         labelUr: 'ہوم',
       ),
       _NavItem(
         icon: Icons.assignment_outlined,
-        labelEn: 'EPDS',
+        activeIcon: Icons.assignment_rounded,
+        labelEn: 'Tests',
         labelUr: 'جانچ',
       ),
       _NavItem(
         icon: Icons.chat_bubble_outline_rounded,
+        activeIcon: Icons.chat_bubble_rounded,
         labelEn: 'Hum-Raaz',
         labelUr: 'ہم راز',
       ),
       _NavItem(
-        icon: Icons.bedtime_outlined,
+        icon: Icons.spa_outlined,
+        activeIcon: Icons.spa_rounded,
         labelEn: 'Wellbeing',
         labelUr: 'صحت',
       ),
       _NavItem(
         icon: Icons.person_outline_rounded,
+        activeIcon: Icons.person_rounded,
         labelEn: 'Profile',
         labelUr: 'پروفائل',
       ),
     ];
+    final primary = Theme.of(context).colorScheme.primary;
+    final muted = context.hcTextSecondary;
 
     return Container(
       decoration: BoxDecoration(
         color: context.hcSurface,
+        borderRadius: const BorderRadius.vertical(top: Radius.circular(26)),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withValues(alpha: 0.08),
-            blurRadius: 16,
-            offset: const Offset(0, -4),
+            color: AppColors.shadow.withValues(alpha: 0.08),
+            blurRadius: 24,
+            offset: const Offset(0, -6),
           ),
         ],
       ),
       child: SafeArea(
         top: false,
         child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: 8),
+          padding: const EdgeInsets.fromLTRB(6, 10, 6, 8),
           child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceAround,
             children: List.generate(items.length, (i) {
               final selected = currentIndex == i;
               final item = items[i];
-              return GestureDetector(
-                onTap: () => onTap(i),
-                behavior: HitTestBehavior.opaque,
-                child: SizedBox(
-                  width: 64,
+              final label = isUrdu ? item.labelUr : item.labelEn;
+              return Expanded(
+                  child: Semantics(
+                selected: selected,
+                button: true,
+                child: InkResponse(
+                  onTap: () => onTap(i),
+                  radius: 36,
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       AnimatedContainer(
-                        duration: const Duration(milliseconds: 200),
-                        padding: const EdgeInsets.all(6),
+                        duration: const Duration(milliseconds: 220),
+                        curve: Curves.easeOutCubic,
+                        width: 58,
+                        height: 32,
                         decoration: BoxDecoration(
                           color: selected
-                              ? AppColors.primaryContainer
+                              ? (context.isDark
+                                  ? primary.withValues(alpha: 0.2)
+                                  : AppColors.primaryContainer)
                               : Colors.transparent,
-                          borderRadius: BorderRadius.circular(12),
+                          borderRadius: BorderRadius.circular(16),
                         ),
                         child: Icon(
-                          item.icon,
-                          color: selected
-                              ? AppColors.primary
-                              : AppColors.textSecondary,
-                          size: 24,
+                          selected ? item.activeIcon : item.icon,
+                          color: selected ? primary : muted,
+                          size: 23,
                         ),
                       ),
-                      const SizedBox(height: 3),
+                      const SizedBox(height: 4),
                       Text(
-                        isUrdu ? item.labelUr : item.labelEn,
+                        label,
                         style: AppTextStyles.labelSmall.copyWith(
-                          color: selected
-                              ? AppColors.primary
-                              : AppColors.textSecondary,
-                          fontWeight: selected
-                              ? FontWeight.w700
-                              : FontWeight.w400,
-                          fontSize: 10,
+                          color: selected ? primary : muted,
+                          fontWeight:
+                              selected ? FontWeight.w800 : FontWeight.w600,
                         ),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         textAlign: TextAlign.center,
                       ),
-                      const SizedBox(height: 2),
-                      // Active dot indicator
-                      AnimatedContainer(
-                        duration: const Duration(milliseconds: 200),
-                        width: selected ? 6 : 0,
-                        height: selected ? 6 : 0,
-                        decoration: const BoxDecoration(
-                          color: AppColors.primary,
-                          shape: BoxShape.circle,
-                        ),
-                      ),
                     ],
                   ),
                 ),
-              );
+              ));
             }),
           ),
         ),
@@ -224,11 +254,13 @@ class _BottomNav extends StatelessWidget {
 
 class _NavItem {
   final IconData icon;
+  final IconData activeIcon;
   final String labelEn;
   final String labelUr;
 
   const _NavItem({
     required this.icon,
+    required this.activeIcon,
     required this.labelEn,
     required this.labelUr,
   });

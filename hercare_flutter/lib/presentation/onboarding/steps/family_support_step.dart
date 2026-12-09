@@ -7,10 +7,6 @@ import '../../../data/models/onboarding_model.dart';
 
 /// Step 3: Family & Social Support
 /// Collects: household type, monthly income range, primary support person.
-///
-/// Clinical basis: Sajjad et al. (2024) — 71% of PPD-positive women live in
-/// joint families. 48% relied on husbands as primary informal support.
-/// Income range (PKR 26k–50k) most common in PPD-positive cohort.
 class FamilySupportStep extends StatefulWidget {
   final GlobalKey<FormState> formKey;
   final OnboardingData data;
@@ -54,23 +50,19 @@ class _FamilySupportStepState extends State<FamilySupportStep> {
       child: Form(
         key: widget.formKey,
         child: Column(
-          crossAxisAlignment: widget.isUrdu
-              ? CrossAxisAlignment.end
-              : CrossAxisAlignment.start,
+          crossAxisAlignment:
+              widget.isUrdu ? CrossAxisAlignment.end : CrossAxisAlignment.start,
           children: [
             // ── Household Type ──────────────────────────────────────────
             _Label(
               en: 'Household Type',
               ur: 'گھرانے کی نوعیت',
               isUrdu: widget.isUrdu,
-              footnote: widget.isUrdu
-                  ? '71٪ PPD مثبت خواتین مشترکہ خاندانوں میں رہتی ہیں'
-                  : '71% of PPD-positive women live in joint families',
             ),
             _TileSelector<HouseholdType>(
               isUrdu: widget.isUrdu,
               value: widget.data.householdType,
-              options: [
+              options: const [
                 _TileOption(
                   value: HouseholdType.nuclear,
                   labelEn: 'Nuclear Family',
@@ -89,11 +81,6 @@ class _FamilySupportStepState extends State<FamilySupportStep> {
                 ),
               ],
               onChanged: (v) => setState(() => widget.data.householdType = v),
-              validator: (_) => widget.data.householdType == null
-                  ? (widget.isUrdu
-                      ? 'خاندان کی نوعیت منتخب کریں'
-                      : 'Select household type')
-                  : null,
             ),
 
             const SizedBox(height: 20),
@@ -116,28 +103,25 @@ class _FamilySupportStepState extends State<FamilySupportStep> {
                       .copyWith(color: context.hcTextPrimary),
               hint: Text(
                 widget.isUrdu ? 'آمدنی کی حد منتخب کریں' : 'Select range',
-                textDirection: widget.isUrdu
-                    ? TextDirection.rtl
-                    : TextDirection.ltr,
+                textDirection:
+                    widget.isUrdu ? TextDirection.rtl : TextDirection.ltr,
               ),
-              items: (widget.isUrdu ? _incomeOptionsUr : _incomeOptionsEn)
-                  .map((e) => DropdownMenuItem(
-                        value: e,
+              initialValue: widget.data.incomeRange,
+              items: List.generate(
+                  _incomeOptionsEn.length,
+                  (index) => DropdownMenuItem(
+                        value: _incomeOptionsEn[index],
                         child: Text(
-                          e,
+                          widget.isUrdu
+                              ? _incomeOptionsUr[index]
+                              : _incomeOptionsEn[index],
                           textDirection: widget.isUrdu
                               ? TextDirection.rtl
                               : TextDirection.ltr,
                         ),
-                      ))
-                  .toList(),
+                      )),
               onChanged: (v) => setState(() => widget.data.incomeRange = v),
               onSaved: (v) => widget.data.incomeRange = v,
-              validator: (v) => v == null
-                  ? (widget.isUrdu
-                      ? 'آمدنی منتخب کریں'
-                      : 'Select income range')
-                  : null,
               autovalidateMode: AutovalidateMode.onUserInteraction,
             ),
 
@@ -148,9 +132,6 @@ class _FamilySupportStepState extends State<FamilySupportStep> {
               en: 'Primary Source of Support',
               ur: 'بنیادی مددگار',
               isUrdu: widget.isUrdu,
-              footnote: widget.isUrdu
-                  ? '48٪ نے شوہر کو بنیادی مدد کا ذریعہ بتایا'
-                  : '48% of women cited husband as primary support',
             ),
             _SupportSelector(
               data: widget.data,
@@ -175,13 +156,11 @@ class _Label extends StatelessWidget {
   final String en;
   final String ur;
   final bool isUrdu;
-  final String? footnote;
 
   const _Label({
     required this.en,
     required this.ur,
     required this.isUrdu,
-    this.footnote,
   });
 
   @override
@@ -202,14 +181,6 @@ class _Label extends StatelessWidget {
                 : AppTextStyles.labelLarge,
             textDirection: isUrdu ? TextDirection.rtl : TextDirection.ltr,
           ),
-          if (footnote != null) ...[
-            const SizedBox(height: 2),
-            Text(
-              footnote!,
-              style: AppTextStyles.bodySmall,
-              textDirection: isUrdu ? TextDirection.rtl : TextDirection.ltr,
-            ),
-          ],
         ],
       ),
     );
@@ -268,7 +239,7 @@ class _TileSelector<T> extends FormField<T> {
                             border: Border.all(
                               color: isSelected
                                   ? AppColors.primary
-                                  : AppColors.outline.withOpacity(0.3),
+                                  : AppColors.outline.withValues(alpha: 0.3),
                               width: isSelected ? 1.8 : 1,
                             ),
                           ),
@@ -326,9 +297,8 @@ class _TileSelector<T> extends FormField<T> {
                 ),
                 if (field.hasError)
                   Align(
-                    alignment: isUrdu
-                        ? Alignment.centerRight
-                        : Alignment.centerLeft,
+                    alignment:
+                        isUrdu ? Alignment.centerRight : Alignment.centerLeft,
                     child: Padding(
                       padding: const EdgeInsets.only(top: 6),
                       child: Text(
@@ -358,25 +328,25 @@ class _SupportSelector extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final supports = [
-      _SupportOpt(
+      const _SupportOpt(
         value: SupportSource.husband,
         en: 'Husband / Partner',
         ur: 'شوہر',
         icon: Icons.favorite_border_rounded,
       ),
-      _SupportOpt(
+      const _SupportOpt(
         value: SupportSource.motherInLaw,
         en: 'Mother / In-law',
         ur: 'والدہ / ساس',
         icon: Icons.elderly_woman_rounded,
       ),
-      _SupportOpt(
+      const _SupportOpt(
         value: SupportSource.siblings,
         en: 'Siblings',
         ur: 'بہن بھائی',
         icon: Icons.people_outline_rounded,
       ),
-      _SupportOpt(
+      const _SupportOpt(
         value: SupportSource.none,
         en: 'No Support',
         ur: 'کوئی نہیں',
@@ -397,8 +367,7 @@ class _SupportSelector extends StatelessWidget {
           },
           child: AnimatedContainer(
             duration: const Duration(milliseconds: 200),
-            padding:
-                const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
             decoration: BoxDecoration(
               color: isSelected
                   ? (s.isCritical
@@ -408,29 +377,25 @@ class _SupportSelector extends StatelessWidget {
               borderRadius: BorderRadius.circular(12),
               border: Border.all(
                 color: isSelected
-                    ? (s.isCritical
-                        ? AppColors.error
-                        : AppColors.secondary)
-                    : AppColors.outline.withOpacity(0.3),
+                    ? (s.isCritical ? AppColors.error : AppColors.secondary)
+                    : AppColors.outline.withValues(alpha: 0.3),
                 width: isSelected ? 1.8 : 1,
               ),
             ),
             child: Row(
               mainAxisSize: MainAxisSize.min,
-              textDirection:
-                  isUrdu ? TextDirection.rtl : TextDirection.ltr,
+              textDirection: isUrdu ? TextDirection.rtl : TextDirection.ltr,
               children: [
                 Icon(
                   s.icon,
                   size: 18,
                   color: isSelected
-                      ? (s.isCritical
-                          ? AppColors.error
-                          : AppColors.secondary)
+                      ? (s.isCritical ? AppColors.error : AppColors.secondary)
                       : AppColors.textSecondary,
                 ),
                 const SizedBox(width: 6),
-                Text(
+                Flexible(
+                    child: Text(
                   isUrdu ? s.ur : s.en,
                   style: isUrdu
                       ? AppTextStyles.urduLabel.copyWith(
@@ -448,9 +413,8 @@ class _SupportSelector extends StatelessWidget {
                               : AppColors.textPrimary,
                           fontWeight: FontWeight.w600,
                         ),
-                  textDirection:
-                      isUrdu ? TextDirection.rtl : TextDirection.ltr,
-                ),
+                  textDirection: isUrdu ? TextDirection.rtl : TextDirection.ltr,
+                )),
               ],
             ),
           ),
@@ -493,8 +457,7 @@ class _SupportInfoCard extends StatelessWidget {
         textDirection: isUrdu ? TextDirection.rtl : TextDirection.ltr,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Icon(Icons.hub_outlined,
-              size: 18, color: AppColors.success),
+          const Icon(Icons.hub_outlined, size: 18, color: AppColors.success),
           const SizedBox(width: 10),
           Expanded(
             child: Text(
