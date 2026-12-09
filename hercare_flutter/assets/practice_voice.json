@@ -1,0 +1,43 @@
+{
+  "steady_intro": {
+    "en": "Sit comfortably. Follow the gentle in and out cues at your own pace. If you feel dizzy, stop and breathe normally.",
+    "ur": "آرام سے بیٹھیں۔ اپنی سہولت کے مطابق سانس لیں اور چھوڑیں۔ چکر آئے تو رک جائیں اور معمول کے مطابق سانس لیں۔"
+  },
+  "sigh_intro": {
+    "en": "Breathe in gently. At the word more, take a small extra sip of air. Then breathe out slowly. Stop if uncomfortable.",
+    "ur": "آرام سے سانس لیں۔ جب آپ اور سنیں تو تھوڑی سی مزید سانس لیں۔ پھر آہستہ چھوڑیں۔ تکلیف ہو تو رک جائیں۔"
+  },
+  "belly_intro": {
+    "en": "Sit comfortably. If you like, rest a hand on your belly. Feel it rise gently as you breathe in and settle as you breathe out. Follow your own pace.",
+    "ur": "آرام سے بیٹھیں۔ چاہیں تو ایک ہاتھ پیٹ پر رکھیں۔ سانس لیتے وقت پیٹ کا ہلکا سا ابھار محسوس کریں۔ اپنی رفتار سے سانس چھوڑیں۔"
+  },
+  "box_intro": {
+    "en": "Breathe in, hold, breathe out, then pause before the next breath. Each part lasts four counts. Skip any hold that feels uncomfortable.",
+    "ur": "سانس لیں، روکیں، چھوڑیں، پھر اگلی سانس سے پہلے ذرا ٹھہریں۔ ہر حصے کی گنتی چار ہے۔ بے آرامی ہو تو سانس معمول پر آنے دیں۔"
+  },
+  "four_intro": {
+    "en": "We will do four rounds. Breathe in for four, hold for seven, and breathe out for eight. Breathe normally whenever you need to.",
+    "ur": "ہم چار بار مشق کریں گے۔ چار گنتی تک سانس لیں، سات تک روکیں اور آٹھ تک چھوڑیں۔ جب چاہیں معمول کے مطابق سانس لیں۔"
+  },
+  "inhale": {"en": "Breathe in.", "ur": "سانس لیں۔"},
+  "top_up": {"en": "More.", "ur": "اور۔"},
+  "exhale": {"en": "Breathe out.", "ur": "سانس چھوڑیں۔"},
+  "hold": {"en": "Hold gently.", "ur": "ہلکا سا روکیں۔"},
+  "rest": {"en": "Pause.", "ur": "ذرا ٹھہریں۔"},
+  "breathing_close": {"en": "Let your breath find its usual pace. Look around when you are ready.", "ur": "اب معمول کے مطابق سانس لیں۔ جب تیار ہوں تو آس پاس دیکھیں۔"},
+  "scan_feet": {"en":"Sit with support. Feel your feet resting. Notice pressure or warmth. You can move past an area whenever you like.","ur":"سہارے سے بیٹھیں۔ اپنے پاؤں کے نیچے دباؤ یا گرمی محسوس کریں۔ جس حصے پر چاہیں توجہ دینا چھوڑ سکتی ہیں۔"},
+  "scan_legs": {"en":"Notice your legs against the chair or bed. Let your breathing stay natural.","ur":"کرسی یا بستر پر اپنی ٹانگوں کا وزن محسوس کریں۔ معمول کے مطابق سانس لیں۔"},
+  "scan_hands": {"en":"Notice where your hands rest. Take a little time to feel your palms and fingers.","ur":"توجہ اپنے ہاتھوں پر لائیں۔ کچھ دیر اپنی ہتھیلیاں اور انگلیاں محسوس کریں۔"},
+  "scan_shoulders": {"en":"Bring your attention to your shoulders. Notice what you feel. You may let them soften.","ur":"اپنے کندھوں کی طرف توجہ لائیں۔ جو احساس ہو اسے محسوس کریں۔ چاہیں تو کندھے ڈھیلے چھوڑ دیں۔"},
+  "scan_face": {"en":"Notice your jaw and forehead. Let your face rest. Feel the support under your body.","ur":"اپنے جبڑے اور پیشانی کو محسوس کریں۔ چہرہ ڈھیلا چھوڑ دیں۔ جسم کے نیچے سہارا محسوس کریں۔"},
+  "pause_notice": {"en":"Sit comfortably. You may keep your eyes open. Take a moment to notice how you feel.","ur":"آرام سے بیٹھیں۔ چاہیں تو آنکھیں کھلی رکھیں۔ ایک لمحے کے لیے محسوس کریں کہ آپ کیسا محسوس کر رہی ہیں۔"},
+  "pause_focus": {"en":"Follow one natural breath, or listen to one sound. If your attention wanders, gently return to it.","ur":"ایک سانس کو محسوس کریں یا کوئی آواز سنیں۔ توجہ بھٹکے تو آہستہ سے واپس لائیں۔"},
+  "pause_widen": {"en":"Feel the seat beneath you. Notice your feet and the sounds around you. Let your attention widen.","ur":"اپنی نشست کا سہارا محسوس کریں۔ اپنے پاؤں اور آس پاس کی آوازوں پر توجہ دیں۔"},
+  "muscle_intro": {"en":"Rest your hands. Keep breathing. Use very light effort and skip any sore or healing area. If you pause, release the muscles and rest.","ur":"ہاتھ آرام سے رکھیں۔ سانس لیتے رہیں۔ بہت ہلکا زور لگائیں۔ درد والی جگہ چھوڑ دیں۔ وقفہ لیں تو پٹھے ڈھیلے چھوڑ دیں۔"},
+  "muscle_hands": {"en":"Gently curl your fingers.","ur":"انگلیاں آہستہ سے موڑیں۔"},
+  "muscle_shoulders": {"en":"Lift your shoulders a little.","ur":"کندھے ذرا سا اٹھائیں۔"},
+  "muscle_feet": {"en":"Lightly press your feet down.","ur":"پاؤں ہلکے سے نیچے دبائیں۔"},
+  "muscle_release": {"en":"Release. Let the muscles rest.","ur":"ڈھیلا چھوڑ دیں۔ پٹھوں کو آرام دیں۔"},
+  "muscle_whole": {"en":"Let your hands, feet and shoulders rest together. Notice how they feel as you breathe normally.","ur":"ہاتھوں، پاؤں اور کندھوں کو آرام دیں۔ معمول کے مطابق سانس لیتے ہوئے انہیں محسوس کریں۔"},
+  "meditation_close": {"en":"Gently notice the room around you. You can move again when you feel ready.","ur":"آہستہ سے آس پاس دیکھیں۔ جب تیار ہوں تو ہلکی سی حرکت کریں۔"}
+}

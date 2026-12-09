@@ -1,21 +1,24 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:go_router/go_router.dart';
+import 'package:provider/provider.dart';
 
 import '../../core/constants/app_constants.dart';
 import '../../core/routing/app_router.dart';
 import '../../core/theme/app_colors.dart';
-import '../../core/theme/theme_ext.dart';
 import '../../core/theme/app_text_styles.dart';
 import '../../data/services/local_storage_service.dart';
+import '../../providers/auth_provider.dart';
+import '../../services/push_notification_service.dart';
 
 /// Splash Screen
 /// Displays brand logo + animated tagline for [AppConstants.splashDuration],
 /// then redirects based on:
 ///   1. Language not set → Language Selection
-///   2. Onboarding not complete → Onboarding Wizard
-///   3. Not logged in → Login
-///   4. Logged in → Home
+///   2. Not logged in → Login
+///   3. Guardian → Guardian workspace
+///   4. Mother with incomplete onboarding → Onboarding Wizard
+///   5. Mother with complete onboarding → Mother home
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
 
@@ -30,6 +33,7 @@ class _SplashScreenState extends State<SplashScreen>
   late final Animation<double> _logoOpacity;
   late final Animation<double> _taglineOpacity;
   late final Animation<Offset> _taglineSlide;
+  String? _sessionError;
 
   @override
   void initState() {
@@ -86,28 +90,58 @@ class _SplashScreenState extends State<SplashScreen>
   }
 
   Future<void> _navigate() async {
+    if (_sessionError != null) setState(() => _sessionError = null);
     final storage = LocalStorageService();
     final language = await storage.getString(AppConstants.languageKey);
-    final onboardingDone =
-        await storage.getBool(AppConstants.onboardingCompleteKey) ?? false;
-    final token =
-        await storage.getSecureString(AppConstants.accessTokenKey);
+    final token = await storage.getSecureString(AppConstants.accessTokenKey);
 
     if (!mounted) return;
 
     if (language == null) {
       context.go(AppRoutes.languageSelection);
-    } else if (!onboardingDone) {
-      context.go(AppRoutes.onboarding);
     } else if (token == null) {
       context.go(AppRoutes.login);
     } else {
-      context.go(AppRoutes.home);
+      final auth = context.read<AuthProvider>();
+      await auth.tryRestoreSession();
+      if (!mounted) return;
+
+      final user = auth.user;
+      if (auth.status == AuthStatus.error) {
+        setState(() => _sessionError = auth.errorMessage);
+        return;
+      }
+      if (user == null) {
+        context.go(AppRoutes.login);
+      } else if (user.isGuardian) {
+        context.go(PushNotificationService.instance.consumePendingRoute(user) ??
+            AppRoutes.guardianHome);
+      } else if (!user.onboardingComplete) {
+        context.go(AppRoutes.onboarding);
+      } else {
+        context.go(PushNotificationService.instance.consumePendingRoute(user) ??
+            AppRoutes.home);
+      }
     }
   }
 
   @override
   Widget build(BuildContext context) {
+    if (_sessionError != null) {
+      return Scaffold(
+          body: SafeArea(
+              child: ListView(padding: const EdgeInsets.all(24), children: [
+        const Icon(Icons.cloud_off_outlined, size: 48),
+        const SizedBox(height: 20),
+        Text(_sessionError!),
+        const SizedBox(height: 16),
+        FilledButton(
+            onPressed: _navigate, child: const Text('Retry / دوبارہ کوشش')),
+        TextButton(
+            onPressed: () => context.go(AppRoutes.login),
+            child: const Text('Go to sign in / لاگ ان')),
+      ])));
+    }
     return Scaffold(
       body: Container(
         decoration: const BoxDecoration(
@@ -166,7 +200,7 @@ class _SplashScreenState extends State<SplashScreen>
                       Text(
                         'You are not alone.',
                         style: AppTextStyles.bodyLarge.copyWith(
-                          color: Colors.white.withOpacity(0.9),
+                          color: Colors.white.withValues(alpha: 0.9),
                           letterSpacing: 0.5,
                         ),
                       ),
@@ -174,7 +208,7 @@ class _SplashScreenState extends State<SplashScreen>
                       Text(
                         'آپ اکیلی نہیں ہیں۔',
                         style: AppTextStyles.urduBody.copyWith(
-                          color: Colors.white.withOpacity(0.75),
+                          color: Colors.white.withValues(alpha: 0.75),
                           fontSize: 16,
                         ),
                         textDirection: TextDirection.rtl,
@@ -191,7 +225,7 @@ class _SplashScreenState extends State<SplashScreen>
                   height: 24,
                   child: CircularProgressIndicator(
                     strokeWidth: 2,
-                    color: Colors.white.withOpacity(0.6),
+                    color: Colors.white.withValues(alpha: 0.6),
                   ),
                 ),
               ],
@@ -212,15 +246,15 @@ class _LogoWidget extends StatelessWidget {
       width: 100,
       height: 100,
       decoration: BoxDecoration(
-        color: Colors.white.withOpacity(0.15),
+        color: Colors.white.withValues(alpha: 0.15),
         shape: BoxShape.circle,
         border: Border.all(
-          color: Colors.white.withOpacity(0.35),
+          color: Colors.white.withValues(alpha: 0.35),
           width: 2,
         ),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.2),
+            color: Colors.black.withValues(alpha: 0.2),
             blurRadius: 24,
             offset: const Offset(0, 8),
           ),

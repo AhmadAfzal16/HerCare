@@ -1,0 +1,1563 @@
+{
+  "task": "hercare_retrieval_relevance",
+  "knowledge_sha256": "23028d12077432dd972be48e597e7dda0d1675b57ba7cb32c18c3b9e8a047fe8",
+  "training_query_count": 72,
+  "training_pair_count": 864,
+  "data_kind": "original_authored_engineering_examples",
+  "clinical_validation": false,
+  "llm_finetuned": false,
+  "validation": {
+    "word": {
+      "queries": 36,
+      "recall_at_1": 0.6388888888888888,
+      "recall_at_3": 0.75,
+      "mrr": 0.7217502405002405,
+      "language_recall_at_1": {
+        "en": 0.75,
+        "ur": 0.5833333333333334,
+        "roman_ur": 0.5833333333333334
+      },
+      "cases": [
+        {
+          "language": "en",
+          "target": "about",
+          "rank": 1
+        },
+        {
+          "language": "ur",
+          "target": "about",
+          "rank": 1
+        },
+        {
+          "language": "roman_ur",
+          "target": "about",
+          "rank": 1
+        },
+        {
+          "language": "en",
+          "target": "privacy",
+          "rank": 1
+        },
+        {
+          "language": "ur",
+          "target": "privacy",
+          "rank": 1
+        },
+        {
+          "language": "roman_ur",
+          "target": "privacy",
+          "rank": 1
+        },
+        {
+          "language": "en",
+          "target": "tests",
+          "rank": 1
+        },
+        {
+          "language": "ur",
+          "target": "tests",
+          "rank": 6
+        },
+        {
+          "language": "roman_ur",
+          "target": "tests",
+          "rank": 1
+        },
+        {
+          "language": "en",
+          "target": "mood",
+          "rank": 1
+        },
+        {
+          "language": "ur",
+          "target": "mood",
+          "rank": 11
+        },
+        {
+          "language": "roman_ur",
+          "target": "mood",
+          "rank": 8
+        },
+        {
+          "language": "en",
+          "target": "risk",
+          "rank": 2
+        },
+        {
+          "language": "ur",
+          "target": "risk",
+          "rank": 1
+        },
+        {
+          "language": "roman_ur",
+          "target": "risk",
+          "rank": 2
+        },
+        {
+          "language": "en",
+          "target": "support",
+          "rank": 7
+        },
+        {
+          "language": "ur",
+          "target": "support",
+          "rank": 6
+        },
+        {
+          "language": "roman_ur",
+          "target": "support",
+          "rank": 5
+        },
+        {
+          "language": "en",
+          "target": "bonding",
+          "rank": 1
+        },
+        {
+          "language": "ur",
+          "target": "bonding",
+          "rank": 2
+        },
+        {
+          "language": "roman_ur",
+          "target": "bonding",
+          "rank": 3
+        },
+        {
+          "language": "en",
+          "target": "thoughts",
+          "rank": 1
+        },
+        {
+          "language": "ur",
+          "target": "thoughts",
+          "rank": 1
+        },
+        {
+          "language": "roman_ur",
+          "target": "thoughts",
+          "rank": 1
+        },
+        {
+          "language": "en",
+          "target": "calm",
+          "rank": 1
+        },
+        {
+          "language": "ur",
+          "target": "calm",
+          "rank": 1
+        },
+        {
+          "language": "roman_ur",
+          "target": "calm",
+          "rank": 1
+        },
+        {
+          "language": "en",
+          "target": "sleep",
+          "rank": 1
+        },
+        {
+          "language": "ur",
+          "target": "sleep",
+          "rank": 1
+        },
+        {
+          "language": "roman_ur",
+          "target": "sleep",
+          "rank": 1
+        },
+        {
+          "language": "en",
+          "target": "faith",
+          "rank": 11
+        },
+        {
+          "language": "ur",
+          "target": "faith",
+          "rank": 12
+        },
+        {
+          "language": "roman_ur",
+          "target": "faith",
+          "rank": 12
+        },
+        {
+          "language": "en",
+          "target": "activities",
+          "rank": 1
+        },
+        {
+          "language": "ur",
+          "target": "activities",
+          "rank": 1
+        },
+        {
+          "language": "roman_ur",
+          "target": "activities",
+          "rank": 1
+        }
+      ]
+    },
+    "char": {
+      "queries": 36,
+      "recall_at_1": 0.6666666666666666,
+      "recall_at_3": 0.8333333333333334,
+      "mrr": 0.7677469135802469,
+      "language_recall_at_1": {
+        "en": 0.6666666666666666,
+        "ur": 0.6666666666666666,
+        "roman_ur": 0.6666666666666666
+      },
+      "cases": [
+        {
+          "language": "en",
+          "target": "about",
+          "rank": 1
+        },
+        {
+          "language": "ur",
+          "target": "about",
+          "rank": 1
+        },
+        {
+          "language": "roman_ur",
+          "target": "about",
+          "rank": 1
+        },
+        {
+          "language": "en",
+          "target": "privacy",
+          "rank": 1
+        },
+        {
+          "language": "ur",
+          "target": "privacy",
+          "rank": 1
+        },
+        {
+          "language": "roman_ur",
+          "target": "privacy",
+          "rank": 1
+        },
+        {
+          "language": "en",
+          "target": "tests",
+          "rank": 2
+        },
+        {
+          "language": "ur",
+          "target": "tests",
+          "rank": 2
+        },
+        {
+          "language": "roman_ur",
+          "target": "tests",
+          "rank": 2
+        },
+        {
+          "language": "en",
+          "target": "mood",
+          "rank": 9
+        },
+        {
+          "language": "ur",
+          "target": "mood",
+          "rank": 12
+        },
+        {
+          "language": "roman_ur",
+          "target": "mood",
+          "rank": 10
+        },
+        {
+          "language": "en",
+          "target": "risk",
+          "rank": 1
+        },
+        {
+          "language": "ur",
+          "target": "risk",
+          "rank": 1
+        },
+        {
+          "language": "roman_ur",
+          "target": "risk",
+          "rank": 2
+        },
+        {
+          "language": "en",
+          "target": "support",
+          "rank": 9
+        },
+        {
+          "language": "ur",
+          "target": "support",
+          "rank": 1
+        },
+        {
+          "language": "roman_ur",
+          "target": "support",
+          "rank": 1
+        },
+        {
+          "language": "en",
+          "target": "bonding",
+          "rank": 1
+        },
+        {
+          "language": "ur",
+          "target": "bonding",
+          "rank": 2
+        },
+        {
+          "language": "roman_ur",
+          "target": "bonding",
+          "rank": 5
+        },
+        {
+          "language": "en",
+          "target": "thoughts",
+          "rank": 1
+        },
+        {
+          "language": "ur",
+          "target": "thoughts",
+          "rank": 1
+        },
+        {
+          "language": "roman_ur",
+          "target": "thoughts",
+          "rank": 1
+        },
+        {
+          "language": "en",
+          "target": "calm",
+          "rank": 1
+        },
+        {
+          "language": "ur",
+          "target": "calm",
+          "rank": 1
+        },
+        {
+          "language": "roman_ur",
+          "target": "calm",
+          "rank": 1
+        },
+        {
+          "language": "en",
+          "target": "sleep",
+          "rank": 1
+        },
+        {
+          "language": "ur",
+          "target": "sleep",
+          "rank": 1
+        },
+        {
+          "language": "roman_ur",
+          "target": "sleep",
+          "rank": 1
+        },
+        {
+          "language": "en",
+          "target": "faith",
+          "rank": 5
+        },
+        {
+          "language": "ur",
+          "target": "faith",
+          "rank": 3
+        },
+        {
+          "language": "roman_ur",
+          "target": "faith",
+          "rank": 1
+        },
+        {
+          "language": "en",
+          "target": "activities",
+          "rank": 1
+        },
+        {
+          "language": "ur",
+          "target": "activities",
+          "rank": 1
+        },
+        {
+          "language": "roman_ur",
+          "target": "activities",
+          "rank": 1
+        }
+      ]
+    },
+    "hybrid": {
+      "queries": 36,
+      "recall_at_1": 0.6111111111111112,
+      "recall_at_3": 0.8055555555555556,
+      "mrr": 0.7391764870931538,
+      "language_recall_at_1": {
+        "en": 0.6666666666666666,
+        "ur": 0.5833333333333334,
+        "roman_ur": 0.5833333333333334
+      },
+      "cases": [
+        {
+          "language": "en",
+          "target": "about",
+          "rank": 1
+        },
+        {
+          "language": "ur",
+          "target": "about",
+          "rank": 1
+        },
+        {
+          "language": "roman_ur",
+          "target": "about",
+          "rank": 1
+        },
+        {
+          "language": "en",
+          "target": "privacy",
+          "rank": 1
+        },
+        {
+          "language": "ur",
+          "target": "privacy",
+          "rank": 1
+        },
+        {
+          "language": "roman_ur",
+          "target": "privacy",
+          "rank": 1
+        },
+        {
+          "language": "en",
+          "target": "tests",
+          "rank": 2
+        },
+        {
+          "language": "ur",
+          "target": "tests",
+          "rank": 2
+        },
+        {
+          "language": "roman_ur",
+          "target": "tests",
+          "rank": 2
+        },
+        {
+          "language": "en",
+          "target": "mood",
+          "rank": 2
+        },
+        {
+          "language": "ur",
+          "target": "mood",
+          "rank": 12
+        },
+        {
+          "language": "roman_ur",
+          "target": "mood",
+          "rank": 11
+        },
+        {
+          "language": "en",
+          "target": "risk",
+          "rank": 1
+        },
+        {
+          "language": "ur",
+          "target": "risk",
+          "rank": 1
+        },
+        {
+          "language": "roman_ur",
+          "target": "risk",
+          "rank": 2
+        },
+        {
+          "language": "en",
+          "target": "support",
+          "rank": 9
+        },
+        {
+          "language": "ur",
+          "target": "support",
+          "rank": 2
+        },
+        {
+          "language": "roman_ur",
+          "target": "support",
+          "rank": 1
+        },
+        {
+          "language": "en",
+          "target": "bonding",
+          "rank": 1
+        },
+        {
+          "language": "ur",
+          "target": "bonding",
+          "rank": 2
+        },
+        {
+          "language": "roman_ur",
+          "target": "bonding",
+          "rank": 4
+        },
+        {
+          "language": "en",
+          "target": "thoughts",
+          "rank": 1
+        },
+        {
+          "language": "ur",
+          "target": "thoughts",
+          "rank": 1
+        },
+        {
+          "language": "roman_ur",
+          "target": "thoughts",
+          "rank": 1
+        },
+        {
+          "language": "en",
+          "target": "calm",
+          "rank": 1
+        },
+        {
+          "language": "ur",
+          "target": "calm",
+          "rank": 1
+        },
+        {
+          "language": "roman_ur",
+          "target": "calm",
+          "rank": 1
+        },
+        {
+          "language": "en",
+          "target": "sleep",
+          "rank": 1
+        },
+        {
+          "language": "ur",
+          "target": "sleep",
+          "rank": 1
+        },
+        {
+          "language": "roman_ur",
+          "target": "sleep",
+          "rank": 1
+        },
+        {
+          "language": "en",
+          "target": "faith",
+          "rank": 8
+        },
+        {
+          "language": "ur",
+          "target": "faith",
+          "rank": 4
+        },
+        {
+          "language": "roman_ur",
+          "target": "faith",
+          "rank": 5
+        },
+        {
+          "language": "en",
+          "target": "activities",
+          "rank": 1
+        },
+        {
+          "language": "ur",
+          "target": "activities",
+          "rank": 1
+        },
+        {
+          "language": "roman_ur",
+          "target": "activities",
+          "rank": 1
+        }
+      ]
+    },
+    "trained": {
+      "queries": 36,
+      "recall_at_1": 0.6111111111111112,
+      "recall_at_3": 0.8055555555555556,
+      "mrr": 0.7377875982042649,
+      "language_recall_at_1": {
+        "en": 0.6666666666666666,
+        "ur": 0.5833333333333334,
+        "roman_ur": 0.5833333333333334
+      },
+      "cases": [
+        {
+          "language": "en",
+          "target": "about",
+          "rank": 1
+        },
+        {
+          "language": "ur",
+          "target": "about",
+          "rank": 1
+        },
+        {
+          "language": "roman_ur",
+          "target": "about",
+          "rank": 1
+        },
+        {
+          "language": "en",
+          "target": "privacy",
+          "rank": 1
+        },
+        {
+          "language": "ur",
+          "target": "privacy",
+          "rank": 1
+        },
+        {
+          "language": "roman_ur",
+          "target": "privacy",
+          "rank": 1
+        },
+        {
+          "language": "en",
+          "target": "tests",
+          "rank": 2
+        },
+        {
+          "language": "ur",
+          "target": "tests",
+          "rank": 2
+        },
+        {
+          "language": "roman_ur",
+          "target": "tests",
+          "rank": 2
+        },
+        {
+          "language": "en",
+          "target": "mood",
+          "rank": 2
+        },
+        {
+          "language": "ur",
+          "target": "mood",
+          "rank": 12
+        },
+        {
+          "language": "roman_ur",
+          "target": "mood",
+          "rank": 11
+        },
+        {
+          "language": "en",
+          "target": "risk",
+          "rank": 1
+        },
+        {
+          "language": "ur",
+          "target": "risk",
+          "rank": 1
+        },
+        {
+          "language": "roman_ur",
+          "target": "risk",
+          "rank": 2
+        },
+        {
+          "language": "en",
+          "target": "support",
+          "rank": 9
+        },
+        {
+          "language": "ur",
+          "target": "support",
+          "rank": 2
+        },
+        {
+          "language": "roman_ur",
+          "target": "support",
+          "rank": 1
+        },
+        {
+          "language": "en",
+          "target": "bonding",
+          "rank": 1
+        },
+        {
+          "language": "ur",
+          "target": "bonding",
+          "rank": 2
+        },
+        {
+          "language": "roman_ur",
+          "target": "bonding",
+          "rank": 4
+        },
+        {
+          "language": "en",
+          "target": "thoughts",
+          "rank": 1
+        },
+        {
+          "language": "ur",
+          "target": "thoughts",
+          "rank": 1
+        },
+        {
+          "language": "roman_ur",
+          "target": "thoughts",
+          "rank": 1
+        },
+        {
+          "language": "en",
+          "target": "calm",
+          "rank": 1
+        },
+        {
+          "language": "ur",
+          "target": "calm",
+          "rank": 1
+        },
+        {
+          "language": "roman_ur",
+          "target": "calm",
+          "rank": 1
+        },
+        {
+          "language": "en",
+          "target": "sleep",
+          "rank": 1
+        },
+        {
+          "language": "ur",
+          "target": "sleep",
+          "rank": 1
+        },
+        {
+          "language": "roman_ur",
+          "target": "sleep",
+          "rank": 1
+        },
+        {
+          "language": "en",
+          "target": "faith",
+          "rank": 8
+        },
+        {
+          "language": "ur",
+          "target": "faith",
+          "rank": 5
+        },
+        {
+          "language": "roman_ur",
+          "target": "faith",
+          "rank": 5
+        },
+        {
+          "language": "en",
+          "target": "activities",
+          "rank": 1
+        },
+        {
+          "language": "ur",
+          "target": "activities",
+          "rank": 1
+        },
+        {
+          "language": "roman_ur",
+          "target": "activities",
+          "rank": 1
+        }
+      ]
+    }
+  },
+  "test": {
+    "word": {
+      "queries": 36,
+      "recall_at_1": 0.5277777777777778,
+      "recall_at_3": 0.7777777777777778,
+      "mrr": 0.6776565255731923,
+      "language_recall_at_1": {
+        "en": 0.5,
+        "ur": 0.5833333333333334,
+        "roman_ur": 0.5
+      },
+      "cases": [
+        {
+          "language": "en",
+          "target": "about",
+          "rank": 3
+        },
+        {
+          "language": "ur",
+          "target": "about",
+          "rank": 2
+        },
+        {
+          "language": "roman_ur",
+          "target": "about",
+          "rank": 5
+        },
+        {
+          "language": "en",
+          "target": "privacy",
+          "rank": 2
+        },
+        {
+          "language": "ur",
+          "target": "privacy",
+          "rank": 1
+        },
+        {
+          "language": "roman_ur",
+          "target": "privacy",
+          "rank": 3
+        },
+        {
+          "language": "en",
+          "target": "tests",
+          "rank": 1
+        },
+        {
+          "language": "ur",
+          "target": "tests",
+          "rank": 4
+        },
+        {
+          "language": "roman_ur",
+          "target": "tests",
+          "rank": 2
+        },
+        {
+          "language": "en",
+          "target": "mood",
+          "rank": 7
+        },
+        {
+          "language": "ur",
+          "target": "mood",
+          "rank": 8
+        },
+        {
+          "language": "roman_ur",
+          "target": "mood",
+          "rank": 6
+        },
+        {
+          "language": "en",
+          "target": "risk",
+          "rank": 2
+        },
+        {
+          "language": "ur",
+          "target": "risk",
+          "rank": 1
+        },
+        {
+          "language": "roman_ur",
+          "target": "risk",
+          "rank": 1
+        },
+        {
+          "language": "en",
+          "target": "support",
+          "rank": 1
+        },
+        {
+          "language": "ur",
+          "target": "support",
+          "rank": 1
+        },
+        {
+          "language": "roman_ur",
+          "target": "support",
+          "rank": 1
+        },
+        {
+          "language": "en",
+          "target": "bonding",
+          "rank": 3
+        },
+        {
+          "language": "ur",
+          "target": "bonding",
+          "rank": 1
+        },
+        {
+          "language": "roman_ur",
+          "target": "bonding",
+          "rank": 1
+        },
+        {
+          "language": "en",
+          "target": "thoughts",
+          "rank": 9
+        },
+        {
+          "language": "ur",
+          "target": "thoughts",
+          "rank": 5
+        },
+        {
+          "language": "roman_ur",
+          "target": "thoughts",
+          "rank": 5
+        },
+        {
+          "language": "en",
+          "target": "calm",
+          "rank": 1
+        },
+        {
+          "language": "ur",
+          "target": "calm",
+          "rank": 2
+        },
+        {
+          "language": "roman_ur",
+          "target": "calm",
+          "rank": 2
+        },
+        {
+          "language": "en",
+          "target": "sleep",
+          "rank": 1
+        },
+        {
+          "language": "ur",
+          "target": "sleep",
+          "rank": 1
+        },
+        {
+          "language": "roman_ur",
+          "target": "sleep",
+          "rank": 1
+        },
+        {
+          "language": "en",
+          "target": "faith",
+          "rank": 1
+        },
+        {
+          "language": "ur",
+          "target": "faith",
+          "rank": 1
+        },
+        {
+          "language": "roman_ur",
+          "target": "faith",
+          "rank": 1
+        },
+        {
+          "language": "en",
+          "target": "activities",
+          "rank": 1
+        },
+        {
+          "language": "ur",
+          "target": "activities",
+          "rank": 1
+        },
+        {
+          "language": "roman_ur",
+          "target": "activities",
+          "rank": 1
+        }
+      ]
+    },
+    "char": {
+      "queries": 36,
+      "recall_at_1": 0.5555555555555556,
+      "recall_at_3": 0.9166666666666666,
+      "mrr": 0.7407407407407408,
+      "language_recall_at_1": {
+        "en": 0.5833333333333334,
+        "ur": 0.5833333333333334,
+        "roman_ur": 0.5
+      },
+      "cases": [
+        {
+          "language": "en",
+          "target": "about",
+          "rank": 2
+        },
+        {
+          "language": "ur",
+          "target": "about",
+          "rank": 1
+        },
+        {
+          "language": "roman_ur",
+          "target": "about",
+          "rank": 3
+        },
+        {
+          "language": "en",
+          "target": "privacy",
+          "rank": 2
+        },
+        {
+          "language": "ur",
+          "target": "privacy",
+          "rank": 2
+        },
+        {
+          "language": "roman_ur",
+          "target": "privacy",
+          "rank": 2
+        },
+        {
+          "language": "en",
+          "target": "tests",
+          "rank": 1
+        },
+        {
+          "language": "ur",
+          "target": "tests",
+          "rank": 1
+        },
+        {
+          "language": "roman_ur",
+          "target": "tests",
+          "rank": 1
+        },
+        {
+          "language": "en",
+          "target": "mood",
+          "rank": 3
+        },
+        {
+          "language": "ur",
+          "target": "mood",
+          "rank": 6
+        },
+        {
+          "language": "roman_ur",
+          "target": "mood",
+          "rank": 4
+        },
+        {
+          "language": "en",
+          "target": "risk",
+          "rank": 2
+        },
+        {
+          "language": "ur",
+          "target": "risk",
+          "rank": 2
+        },
+        {
+          "language": "roman_ur",
+          "target": "risk",
+          "rank": 2
+        },
+        {
+          "language": "en",
+          "target": "support",
+          "rank": 1
+        },
+        {
+          "language": "ur",
+          "target": "support",
+          "rank": 1
+        },
+        {
+          "language": "roman_ur",
+          "target": "support",
+          "rank": 1
+        },
+        {
+          "language": "en",
+          "target": "bonding",
+          "rank": 1
+        },
+        {
+          "language": "ur",
+          "target": "bonding",
+          "rank": 1
+        },
+        {
+          "language": "roman_ur",
+          "target": "bonding",
+          "rank": 2
+        },
+        {
+          "language": "en",
+          "target": "thoughts",
+          "rank": 4
+        },
+        {
+          "language": "ur",
+          "target": "thoughts",
+          "rank": 3
+        },
+        {
+          "language": "roman_ur",
+          "target": "thoughts",
+          "rank": 2
+        },
+        {
+          "language": "en",
+          "target": "calm",
+          "rank": 1
+        },
+        {
+          "language": "ur",
+          "target": "calm",
+          "rank": 2
+        },
+        {
+          "language": "roman_ur",
+          "target": "calm",
+          "rank": 1
+        },
+        {
+          "language": "en",
+          "target": "sleep",
+          "rank": 1
+        },
+        {
+          "language": "ur",
+          "target": "sleep",
+          "rank": 1
+        },
+        {
+          "language": "roman_ur",
+          "target": "sleep",
+          "rank": 1
+        },
+        {
+          "language": "en",
+          "target": "faith",
+          "rank": 1
+        },
+        {
+          "language": "ur",
+          "target": "faith",
+          "rank": 1
+        },
+        {
+          "language": "roman_ur",
+          "target": "faith",
+          "rank": 1
+        },
+        {
+          "language": "en",
+          "target": "activities",
+          "rank": 1
+        },
+        {
+          "language": "ur",
+          "target": "activities",
+          "rank": 1
+        },
+        {
+          "language": "roman_ur",
+          "target": "activities",
+          "rank": 1
+        }
+      ]
+    },
+    "hybrid": {
+      "queries": 36,
+      "recall_at_1": 0.5833333333333334,
+      "recall_at_3": 0.8611111111111112,
+      "mrr": 0.7393518518518518,
+      "language_recall_at_1": {
+        "en": 0.5833333333333334,
+        "ur": 0.5,
+        "roman_ur": 0.6666666666666666
+      },
+      "cases": [
+        {
+          "language": "en",
+          "target": "about",
+          "rank": 3
+        },
+        {
+          "language": "ur",
+          "target": "about",
+          "rank": 1
+        },
+        {
+          "language": "roman_ur",
+          "target": "about",
+          "rank": 5
+        },
+        {
+          "language": "en",
+          "target": "privacy",
+          "rank": 2
+        },
+        {
+          "language": "ur",
+          "target": "privacy",
+          "rank": 2
+        },
+        {
+          "language": "roman_ur",
+          "target": "privacy",
+          "rank": 3
+        },
+        {
+          "language": "en",
+          "target": "tests",
+          "rank": 1
+        },
+        {
+          "language": "ur",
+          "target": "tests",
+          "rank": 2
+        },
+        {
+          "language": "roman_ur",
+          "target": "tests",
+          "rank": 1
+        },
+        {
+          "language": "en",
+          "target": "mood",
+          "rank": 4
+        },
+        {
+          "language": "ur",
+          "target": "mood",
+          "rank": 6
+        },
+        {
+          "language": "roman_ur",
+          "target": "mood",
+          "rank": 4
+        },
+        {
+          "language": "en",
+          "target": "risk",
+          "rank": 2
+        },
+        {
+          "language": "ur",
+          "target": "risk",
+          "rank": 2
+        },
+        {
+          "language": "roman_ur",
+          "target": "risk",
+          "rank": 1
+        },
+        {
+          "language": "en",
+          "target": "support",
+          "rank": 1
+        },
+        {
+          "language": "ur",
+          "target": "support",
+          "rank": 1
+        },
+        {
+          "language": "roman_ur",
+          "target": "support",
+          "rank": 1
+        },
+        {
+          "language": "en",
+          "target": "bonding",
+          "rank": 1
+        },
+        {
+          "language": "ur",
+          "target": "bonding",
+          "rank": 1
+        },
+        {
+          "language": "roman_ur",
+          "target": "bonding",
+          "rank": 1
+        },
+        {
+          "language": "en",
+          "target": "thoughts",
+          "rank": 4
+        },
+        {
+          "language": "ur",
+          "target": "thoughts",
+          "rank": 2
+        },
+        {
+          "language": "roman_ur",
+          "target": "thoughts",
+          "rank": 3
+        },
+        {
+          "language": "en",
+          "target": "calm",
+          "rank": 1
+        },
+        {
+          "language": "ur",
+          "target": "calm",
+          "rank": 2
+        },
+        {
+          "language": "roman_ur",
+          "target": "calm",
+          "rank": 1
+        },
+        {
+          "language": "en",
+          "target": "sleep",
+          "rank": 1
+        },
+        {
+          "language": "ur",
+          "target": "sleep",
+          "rank": 1
+        },
+        {
+          "language": "roman_ur",
+          "target": "sleep",
+          "rank": 1
+        },
+        {
+          "language": "en",
+          "target": "faith",
+          "rank": 1
+        },
+        {
+          "language": "ur",
+          "target": "faith",
+          "rank": 1
+        },
+        {
+          "language": "roman_ur",
+          "target": "faith",
+          "rank": 1
+        },
+        {
+          "language": "en",
+          "target": "activities",
+          "rank": 1
+        },
+        {
+          "language": "ur",
+          "target": "activities",
+          "rank": 1
+        },
+        {
+          "language": "roman_ur",
+          "target": "activities",
+          "rank": 1
+        }
+      ]
+    },
+    "trained": {
+      "queries": 36,
+      "recall_at_1": 0.5833333333333334,
+      "recall_at_3": 0.8611111111111112,
+      "mrr": 0.7340608465608466,
+      "language_recall_at_1": {
+        "en": 0.5833333333333334,
+        "ur": 0.5,
+        "roman_ur": 0.6666666666666666
+      },
+      "cases": [
+        {
+          "language": "en",
+          "target": "about",
+          "rank": 3
+        },
+        {
+          "language": "ur",
+          "target": "about",
+          "rank": 1
+        },
+        {
+          "language": "roman_ur",
+          "target": "about",
+          "rank": 5
+        },
+        {
+          "language": "en",
+          "target": "privacy",
+          "rank": 2
+        },
+        {
+          "language": "ur",
+          "target": "privacy",
+          "rank": 2
+        },
+        {
+          "language": "roman_ur",
+          "target": "privacy",
+          "rank": 3
+        },
+        {
+          "language": "en",
+          "target": "tests",
+          "rank": 1
+        },
+        {
+          "language": "ur",
+          "target": "tests",
+          "rank": 2
+        },
+        {
+          "language": "roman_ur",
+          "target": "tests",
+          "rank": 1
+        },
+        {
+          "language": "en",
+          "target": "mood",
+          "rank": 4
+        },
+        {
+          "language": "ur",
+          "target": "mood",
+          "rank": 7
+        },
+        {
+          "language": "roman_ur",
+          "target": "mood",
+          "rank": 4
+        },
+        {
+          "language": "en",
+          "target": "risk",
+          "rank": 2
+        },
+        {
+          "language": "ur",
+          "target": "risk",
+          "rank": 2
+        },
+        {
+          "language": "roman_ur",
+          "target": "risk",
+          "rank": 1
+        },
+        {
+          "language": "en",
+          "target": "support",
+          "rank": 1
+        },
+        {
+          "language": "ur",
+          "target": "support",
+          "rank": 1
+        },
+        {
+          "language": "roman_ur",
+          "target": "support",
+          "rank": 1
+        },
+        {
+          "language": "en",
+          "target": "bonding",
+          "rank": 1
+        },
+        {
+          "language": "ur",
+          "target": "bonding",
+          "rank": 1
+        },
+        {
+          "language": "roman_ur",
+          "target": "bonding",
+          "rank": 1
+        },
+        {
+          "language": "en",
+          "target": "thoughts",
+          "rank": 4
+        },
+        {
+          "language": "ur",
+          "target": "thoughts",
+          "rank": 3
+        },
+        {
+          "language": "roman_ur",
+          "target": "thoughts",
+          "rank": 3
+        },
+        {
+          "language": "en",
+          "target": "calm",
+          "rank": 1
+        },
+        {
+          "language": "ur",
+          "target": "calm",
+          "rank": 2
+        },
+        {
+          "language": "roman_ur",
+          "target": "calm",
+          "rank": 1
+        },
+        {
+          "language": "en",
+          "target": "sleep",
+          "rank": 1
+        },
+        {
+          "language": "ur",
+          "target": "sleep",
+          "rank": 1
+        },
+        {
+          "language": "roman_ur",
+          "target": "sleep",
+          "rank": 1
+        },
+        {
+          "language": "en",
+          "target": "faith",
+          "rank": 1
+        },
+        {
+          "language": "ur",
+          "target": "faith",
+          "rank": 1
+        },
+        {
+          "language": "roman_ur",
+          "target": "faith",
+          "rank": 1
+        },
+        {
+          "language": "en",
+          "target": "activities",
+          "rank": 1
+        },
+        {
+          "language": "ur",
+          "target": "activities",
+          "rank": 1
+        },
+        {
+          "language": "roman_ur",
+          "target": "activities",
+          "rank": 1
+        }
+      ]
+    }
+  },
+  "limitations": [
+    "Small same-author topic paraphrases, not independent clinical or patient evaluation.",
+    "Only lexical similarity; no claim of semantic embedding/RAG superiority.",
+    "Final release requires independently authored multilingual and safety evaluation."
+  ],
+  "validation_selected_method": "char"
+}
