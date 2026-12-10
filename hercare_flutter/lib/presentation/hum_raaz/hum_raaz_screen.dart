@@ -444,7 +444,7 @@ class _HumRaazScreenState extends State<HumRaazScreen> {
   }
 
   /// Optional Google Gemini replies. Switching on always shows exactly what is
-  /// sent to Google; on Google's free tier it is labelled testing-only.
+  /// sent to Google. Free-tier access is limited to general questions.
   Future<void> _aiConsent(bool enabled) async {
     final ai = _status?.ai;
     if (ai == null || !ai.available || _sending || _loading || _offline) return;
@@ -460,9 +460,9 @@ class _HumRaazScreenState extends State<HumRaazScreen> {
                   content: Text(
                     (ai.freeTier
                             ? _t(
-                                'Testing account. Use fictional messages only.\n\n',
-                                'یہ آزمائشی اکاؤنٹ ہے۔ صرف فرضی پیغامات لکھیں۔\n\n',
-                                'Yeh testing account hai. Sirf farzi paigham likhein.\n\n',
+                                'Ask general questions only. Leave out personal information and details about anyone’s health.\n\n',
+                                'صرف عمومی سوالات پوچھیں۔ ذاتی معلومات یا کسی کی صحت سے متعلق تفصیلات شامل نہ کریں۔\n\n',
+                                'Sirf aam sawal poochhein. Zaati maloomat ya kisi ki sehat ki tafseel shamil na karein.\n\n',
                               )
                             : '') +
                         _t(
@@ -593,9 +593,9 @@ class _HumRaazScreenState extends State<HumRaazScreen> {
                             'Jawab ke liye Google Gemini use karein')),
                         subtitle: Text(status.ai.freeTier
                             ? _t(
-                                'Testing account · fictional messages only',
-                                'آزمائشی اکاؤنٹ · صرف فرضی پیغامات',
-                                'Testing account · sirf farzi paigham')
+                                'General questions only · keep personal details private',
+                                'صرف عمومی سوالات · ذاتی تفصیلات شامل نہ کریں',
+                                'Sirf aam sawal · zaati tafseel shamil na karein')
                             : _t(
                                 'Optional · sends recent chat text to Google',
                                 'اختیاری · حالیہ گفتگو گوگل کو بھیجی جاتی ہے',

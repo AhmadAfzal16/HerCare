@@ -376,8 +376,8 @@ class _MeditationScreenState extends State<MeditationScreen>
           ),
           Text(
               urdu
-                  ? 'مصنوعی آواز۔ ہر مرحلے کی رہنمائی کے بعد خاموش مشق کا وقت ہے۔'
-                  : 'Synthetic voice. Each spoken step is followed by quiet practice time.',
+                  ? 'ہر مرحلے کی رہنمائی کے بعد خاموشی سے مشق کا وقت ہے۔'
+                  : 'After each spoken step, there is time to practice quietly.',
               style: AppTextStyles.bodySmall),
           if (_audio.unavailable)
             Padding(

@@ -1,4 +1,5 @@
 const { practicalSupport, bachpanSignal, boostingSignal } = require('./m4.models');
+const { epdsChangeSignal } = require('./m4.epds-change');
 
 const DAY_MS = 86400000;
 const WINDOW_DAYS = 14;
@@ -54,7 +55,7 @@ function textFeatures(asOf, texts) {
   return fields;
 }
 
-function boostingFeatures(asOf, report, profile, modelContext, textEnabled, texts) {
+function epdsChangeFeatures(asOf, report, profile, modelContext, textEnabled, texts) {
   const { basic_needs_affordable: affordable, updated_date: updatedDate,
     number_of_children, mother_in_law_relationship } = modelContext;
   const features = {
@@ -100,10 +101,14 @@ async function todaySuggestions({ result, profile, modelContext, moods, sleeps, 
   const actions = [];
   if (recent) {
     const exercise = exerciseNeed(asOf, recent, moods, sleeps, texts);
-    // The synthetic model can select among optional, already indicated wellness
-    // activities. Its estimate has no role in screening or escalation.
-    if (exercise && boostingSignal(boostingFeatures(asOf, recent, profile, modelContext, textEnabled, texts)) === true) {
-      actions.push(exercise);
+    if (exercise) {
+      const features = epdsChangeFeatures(asOf, recent, profile, modelContext, textEnabled, texts);
+      // The directional model is available for local evaluation. Even there,
+      // it can only add an activity that independently matches today's evidence.
+      const preview = process.env.M4_EPDS_CHANGE_PREVIEW_ENABLED === 'true'
+        && ['development', 'test'].includes(process.env.NODE_ENV);
+      const suggest = preview ? epdsChangeSignal(features)?.direction === 'worsening' : boostingSignal(features);
+      if (suggest) actions.push(exercise);
     }
   }
   const contextAge = ageInDays(asOf, modelContext.updated_date);

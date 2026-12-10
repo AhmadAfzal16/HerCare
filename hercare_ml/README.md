@@ -199,6 +199,16 @@ accuracy requires independent dated postpartum follow-ups. The live service
 requires a different artifact contract and the real follow-up trainer
 requires real consented source events.
 
+## M4 14-day EPDS change preview
+
+Train the three-class change model from `hercare_ml` using the project Python dependencies. The command generates reproducible paired index and day-14 scores, evaluates the declared holdouts and writes a portable Node artifact. Use a new output directory and review the evaluation before copying any artifact into a test backend.
+
+```powershell
+python -m training.m4_epds_change --output-dir artifacts/experiments/epds_change_run --artifact artifacts/experiments/epds_change_run/portable.json
+```
+
+See the [monitoring and validation guide](../M4_MONITORING_AND_VALIDATION.md) for results, deployment limitations and the optional development setting. The published aggregate report is in `research/m4_epds_change_evaluation.json`.
+
 ## M4 presentation forecast
 
 The presentation model estimates whether a fictional mother with an index EPDS below 13 will have a follow-up EPDS of 13 or higher 14 days later. It uses earlier EPDS, mood, sleep and text-signal summaries. Training and testing use separate simulated participants. The reported results describe the simulation.
@@ -209,11 +219,10 @@ Run from `hercare_ml` with the project Python dependencies installed. Use a fres
 
 ```powershell
 python -m training.m4_presentation --output-dir artifacts/experiments/m4_presentation
-Copy-Item artifacts/experiments/m4_presentation/m4_presentation_model.json ../hercare_flutter/assets/m4/m4_presentation_model.json
 Copy-Item artifacts/experiments/m4_presentation/m4_presentation_model.json ../hercare_practice_preview/assets/m4/m4_presentation_model.json
 ```
 
-The generated feature and outcome CSVs preserve the prediction-date and follow-up boundary for checking the simulation. The portable artifact contains learned parameters and fictional examples. In `hercare_flutter`, launch a presentation build with `flutter run --dart-define=M4_PRESENTATION_DEMO=true`. Open **Risk Insights → 14-day forecast**. HerCare Practice exposes the screen by default using fictional inputs.
+The generated feature and outcome CSVs preserve the prediction-date and follow-up boundary for checking the simulation. The portable artifact contains learned parameters and fictional examples. Open **Risk Insights → 14-day forecast** in the separate HerCare Practice project to inspect those examples.
 
 For the presentation, switch from **Lower mood and disrupted sleep** to **Same check-ins with repeated distress cues**. The latest EPDS stays at 9, the mood and sleep inputs stay the same, and the number of days with a distress cue rises from zero to five. The changed estimate illustrates what the model learned from the simulator's assumptions about repeated distress cues.
 
@@ -236,7 +245,7 @@ The input CSV holds pre-index summaries. The paired outcome CSV holds the simula
 
 The model fits on 6,000 fictional participants. Of the next 1,500, 750 are used to select the model and 750 to calibrate its probabilities and choose the decision cutoff. The final evaluation uses 1,500 held-out participants and a separate 1,000-participant test with changed simulator assumptions. The fit report records the confusion counts, data checksums, and results among participants whose index EPDS was below 13. The trained artifact and its evaluation are for simulation and are kept outside HerCare's clinical model-loading path.
 
-### Showing both forecasts in Risk Insights
+### Showing both forecasts in HerCare Practice
 
 The presentation uses the nine-input logistic regression and calibrated tree model to estimate the same day-14 screening outcome for the same fictional profiles. The forecast page explains the recorded inputs and shows whether the models reach their respective thresholds. The two estimates are available in the model details. PERI_DEP and Bachpan keep their separate assessment horizons and research views.
 
@@ -244,7 +253,6 @@ Run from `hercare_ml` after generating both model artifacts.
 
 ```powershell
 python -m training.m4_insight_export --cohort-dir artifacts/experiments/m4_10000 --logistic-json artifacts/experiments/m4_presentation/m4_presentation_model.json
-Copy-Item artifacts/experiments/m4_10000/m4_insight_boosting.json ../hercare_flutter/assets/m4/m4_insight_boosting.json
 Copy-Item artifacts/experiments/m4_10000/m4_insight_boosting.json ../hercare_practice_preview/assets/m4/m4_insight_boosting.json
 ```
 

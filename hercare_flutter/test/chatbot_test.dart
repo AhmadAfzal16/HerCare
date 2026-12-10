@@ -230,7 +230,7 @@ void main() {
   });
 
   testWidgets(
-      'Gemini switch: free tier is labelled testing-only, needs agreement, and replies are labelled',
+      'Gemini switch: free tier limits questions, requires agreement, and labels replies',
       (tester) async {
     final service = _FakeChatbotService()..aiAvailable = true;
     await _mount(tester, service);
@@ -238,12 +238,17 @@ void main() {
     final geminiSwitch = find.byKey(const ValueKey('gemini-switch'));
     await _reveal(tester, geminiSwitch);
     expect(
-        find.text('Testing account · fictional messages only'), findsOneWidget);
+        find.text('General questions only · keep personal details private'),
+        findsOneWidget);
     await tester.tap(geminiSwitch);
     await tester.pumpAndSettle();
     expect(service.aiChanges, isEmpty,
         reason: 'nothing changes before agreeing');
-    expect(find.textContaining('Use fictional messages only'), findsOneWidget);
+    expect(find.textContaining('Ask general questions only'), findsOneWidget);
+    expect(
+        find.textContaining(
+            'Leave out personal information and details about anyone’s health'),
+        findsOneWidget);
     expect(
         find.textContaining(
             'Names, addresses or other details typed into messages may still be sent'),

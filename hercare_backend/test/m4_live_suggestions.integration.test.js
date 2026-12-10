@@ -19,8 +19,12 @@ test('main app writes drive M4 actions through the authenticated API', {
   const client = await pool.connect();
   const originalConnect = pool.connect;
   const originalQuery = pool.query;
+  const originalPreview = process.env.M4_EPDS_CHANGE_PREVIEW_ENABLED;
+  const originalEnvironment = process.env.NODE_ENV;
   let server;
   try {
+    process.env.NODE_ENV = 'test';
+    process.env.M4_EPDS_CHANGE_PREVIEW_ENABLED = 'false';
     await client.query('BEGIN');
     pool.connect = rollbackConnection(client);
     let pendingQuery = Promise.resolve();
@@ -91,7 +95,7 @@ test('main app writes drive M4 actions through the authenticated API', {
     const previous = await submit('epds', 6);
     // Move just the clock of a genuine submission to exercise the prior window.
     await client.query("UPDATE screening_assessments SET completed_at=completed_at-INTERVAL '7 days' WHERE id=$1", [previous]);
-    await submit('epds', 10);
+    const indexAssessment = await submit('epds', 10);
     const monthThree = await submit('phq9', 7, [1, 1]);
     assert.equal((await report()).today_suggestion_actions.includes('screening_schedule'), false);
     await request('/risk/m4/bachpan-context', 'PUT', {
@@ -126,6 +130,17 @@ test('main app writes drive M4 actions through the authenticated API', {
     assert.equal(all.forecast.probability, null);
     assert.equal(JSON.stringify(all).includes('I feel down today.'), false);
 
+    process.env.M4_EPDS_CHANGE_PREVIEW_ENABLED = 'true';
+    const preview = await report();
+    assert.deepEqual(preview.today_suggestion_actions, ['body_scan', 'ask_for_support', 'screening_schedule']);
+    assert.equal(preview.forecast.probability, null);
+    assert.equal(Object.hasOwn(preview, 'epds_change_prediction'), false);
+    await client.query("UPDATE screening_assessments SET completed_at=completed_at-INTERVAL '1 day' WHERE id=$1", [indexAssessment]);
+    assert.deepEqual((await report()).today_suggestion_actions, ['ask_for_support', 'screening_schedule']);
+    process.env.NODE_ENV = 'production';
+    assert.deepEqual((await report()).today_suggestion_actions, ['body_scan', 'ask_for_support', 'screening_schedule']);
+    process.env.NODE_ENV = 'test';
+
     await client.query("UPDATE screening_assessments SET completed_at=completed_at-INTERVAL '1 second' WHERE id=$1", [monthThree]);
     await submit('phq9', 12, [2, 2]);
     const elevated = await report();
@@ -145,6 +160,10 @@ test('main app writes drive M4 actions through the authenticated API', {
     }
     pool.connect = originalConnect;
     pool.query = originalQuery;
+    if (originalPreview === undefined) delete process.env.M4_EPDS_CHANGE_PREVIEW_ENABLED;
+    else process.env.M4_EPDS_CHANGE_PREVIEW_ENABLED = originalPreview;
+    if (originalEnvironment === undefined) delete process.env.NODE_ENV;
+    else process.env.NODE_ENV = originalEnvironment;
     await client.query('ROLLBACK');
     client.release();
     await pool.end();

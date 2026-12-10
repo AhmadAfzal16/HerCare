@@ -1,0 +1,3 @@
+# These files have byte-level digests in the bundled model and audio metadata.
+hercare_ml/knowledge/chatbot/cards.json text eol=lf
+hercare_flutter/assets/meditation_guides.json text eol=lf
