@@ -1,5 +1,32 @@
 # M4 monitoring and 14-day forecast evaluation
 
+## Current 14-day EPDS change preview
+
+The directional model uses a completed index-day EPDS and earlier records to estimate three outcomes. An observed fall of at least four EPDS points at day 14 is labeled improving. A rise of at least four points is labeled worsening. Smaller changes are labeled stable. These are study labels based on a published reliable-change calculation. [EPDS reliable change study](https://pubmed.ncbi.nlm.nih.gov/15013253/)
+
+The trainer uses 10,000 generated index and follow-up pairs. It separates 6,000 fitting records, 1,500 development records, 1,500 held-out records and 1,000 records with changed generator assumptions. Every participant is unique to one partition. Feature windows start after the preceding partition's last follow-up, and follow-up fields are excluded by a fixed predictor list. The model and operating rule were fixed using development data before held-out evaluation. [Aggregate evaluation](hercare_ml/research/m4_epds_change_evaluation.json)
+
+| Evaluation slice | N | Accuracy | Macro F1 | Worsening precision | Worsening recall |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Held-out pairs | 1,500 | 39.87% | 0.401 | 35.04% | 61.88% |
+| Held-out with app input and safety eligibility | 619 | 42.65% | 0.408 | 34.25% | 68.49% |
+| Shifted records with the same eligibility | 409 | 34.23% | 0.341 | 26.73% | 51.43% |
+
+The always-stable reference reached 63.60% accuracy and 0.259 macro F1 on the full holdout. The directional model picked up changes the reference missed, with low worsening precision and a further drop on the shifted cases. These figures measure simulation performance. PERI_DEP has same-visit outcomes. One open trial deposit had no ±4-point changes in its usable scheduled two-week pairs. The Hamamatsu supplement has paired EPDS observations and child IDs, leaving participant-independent evaluation by mother unverified. [PERI_DEP dataset](https://zenodo.org/records/11403247) · [Trial deposit](https://doi.org/10.7910/DVN/WRETZM) · [Hamamatsu cohort](https://pmc.ncbi.nlm.nih.gov/articles/PMC6408909/)
+
+Set `M4_EPDS_CHANGE_PREVIEW_ENABLED=true` in a development or test backend to exercise the new model through the main app. It requires an index-day EPDS below 13, a recent compatible prior EPDS, and observed mood or sleep. An eligible worsening estimate can add a wellness activity when today's observations already support that activity. The care screen shows only Today’s suggestions. Crisis and professional-support rules take priority. The preview is disabled in production and leaves the deployed suggestion policy as the default.
+
+### Original scope coverage
+
+| Scope §6.4 requirement | Current coverage |
+| --- | --- |
+| Train a two-week depression trajectory on PERI_DEP | Open. The model evaluates an exact two-week change target using generated outcomes. PERI_DEP has no measured follow-up for that target. |
+| Use screening, mood, demographics, sleep and phone behavior as forecast inputs | Partial. The preview uses pre-index screenings, mood, sleep, support and optional text-signal counts. Monitoring rules use additional circumstances and permissioned phone data. |
+| Read Android message notification previews of about 100 characters | Implemented on supported Android devices with the user’s permission. The phone discards the preview text after counting signals. |
+| Analyze notification sentiment for early indicators | Partial. An on-device multilingual lexicon counts negative, distress and abuse cues. It is a rule-based indicator. |
+| Produce four confidence-scored future trajectory bands | Open. The preview estimates improving, stable or worsening. Those research directions are internal. |
+| Feed forecasts to content recommendations and guardian reports | Partial. M4 can add an already indicated activity in the mother’s suggestions. Validated forecasts are not available for either a feed or guardian report. |
+
 ## What the app reports
 
 Risk Insights calculates a daily, rolling 7-day, rolling 14-day, and rolling 30-day overall report from the mother's saved records. Each report shows observed concern points, data coverage, the direction of comparable screenings, changes in supporting signals, and a suggested next step. The report uses the Karachi reporting date. The daily view compares today's entries with the preceding seven days. The other views compare with the immediately preceding window of equal length. The latest usable screenings and their dates are shown in every view because EPDS and PHQ-9 are periodic.

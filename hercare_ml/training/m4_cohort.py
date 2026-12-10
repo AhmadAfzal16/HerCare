@@ -81,9 +81,11 @@ def profile_features(rng, participant_number):
     return observed, profile
 
 
-def screening_features(rng, state, trend, instrument, cap, cadence, required, language):
+def screening_features(rng, state, trend, instrument, cap, cadence, required, language, *, at_index=False):
     observed = required or rng.random() < 0.86
-    latest_age = int(rng.integers(0, cadence + 3)) if observed else None
+    latest_age = None
+    if observed:
+        latest_age = 0 if at_index else int(rng.integers(0, cadence + 3))
     prior_age = latest_age + int(rng.integers(cadence - 4, cadence + 5)) if observed and rng.random() < 0.88 else None
     latest = _bounded(state + rng.normal(0, 1.45), cap) if observed else None
     prior = _bounded(state - trend * ((prior_age - latest_age) / 7) + rng.normal(0, 1.65), cap) if prior_age is not None else None
@@ -209,15 +211,17 @@ def checkin_features(rng, pressures, name):
     return data
 
 
-def generate_cohort(seed, counts=PARTITIONS):
+def generate_cohort(seed, counts=PARTITIONS, *, epds_at_index=False):
     rows, outcomes = [], []
     feature_groups = {}
+    spacing_days = 150 if epds_at_index else 120
+    namespace = f"sim-m4-change-{seed}" if epds_at_index else "sim-m4"
     for group_index, (split, count) in enumerate(counts.items()):
         rng = np.random.default_rng(np.random.SeedSequence([seed, group_index]))
         shifted = split == "shifted"
         for number in range(count):
-            participant = f"sim-m4-{split}-{number + 1:05d}"
-            index = date(2025, 1, 15) + timedelta(days=group_index * 120 + int(rng.integers(0, 90)))
+            participant = f"{namespace}-{split}-{number + 1:05d}"
+            index = date(2025, 1, 15) + timedelta(days=group_index * spacing_days + int(rng.integers(0, 90)))
             keys = {"participant_id": participant, "index_date": index.isoformat(), "split": split}
             profile, latent_profile = profile_features(rng, number)
             state = rng.normal(8.2 if shifted else 7.8, 4.5)
@@ -229,7 +233,7 @@ def generate_cohort(seed, counts=PARTITIONS):
             pressures = [financial, relationship, .8 + .34 * family_pressure, recovery]
             language = "ur" if rng.random() < .72 else "en"
             screening = {
-                **screening_features(rng, state, trend, "epds", 30, 7, True, language),
+                **screening_features(rng, state, trend, "epds", 30, 7, True, language, at_index=epds_at_index),
                 **screening_features(rng, .88 * state, .9 * trend, "phq9", 27, 14, False, language),
             }
             text_opt_in = rng.random() < (.49 if shifted else .67)

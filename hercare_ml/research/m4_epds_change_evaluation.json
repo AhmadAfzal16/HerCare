@@ -1,0 +1,1068 @@
+{
+  "model_version": "m4-epds-change-v1",
+  "data_kind": "synthetic_simulation_only",
+  "clinical_validation": false,
+  "deployment_eligible": false,
+  "horizon_days": 14,
+  "minimum_change_points": 4,
+  "class_order": [
+    "improving",
+    "stable",
+    "worsening"
+  ],
+  "class_definition": "Day-14 EPDS minus index-day EPDS. Up to -4 improving, at least +4 worsening, else stable.",
+  "seed": 20261210,
+  "partitions": {
+    "fit": 6000,
+    "tune": 1500,
+    "test": 1500,
+    "shifted": 1000
+  },
+  "partition_dates": {
+    "fit": {
+      "input_start": "2024-12-18",
+      "index_start": "2025-01-15",
+      "index_end": "2025-04-14",
+      "followup_end": "2025-04-28"
+    },
+    "tune": {
+      "input_start": "2025-05-17",
+      "index_start": "2025-06-14",
+      "index_end": "2025-09-11",
+      "followup_end": "2025-09-25"
+    },
+    "test": {
+      "input_start": "2025-10-14",
+      "index_start": "2025-11-11",
+      "index_end": "2026-02-08",
+      "followup_end": "2026-02-22"
+    },
+    "shifted": {
+      "input_start": "2026-03-13",
+      "index_start": "2026-04-10",
+      "index_end": "2026-07-08",
+      "followup_end": "2026-07-22"
+    }
+  },
+  "partition_class_counts": {
+    "fit": {
+      "improving": 953,
+      "stable": 3726,
+      "worsening": 1321
+    },
+    "tune": {
+      "improving": 247,
+      "stable": 914,
+      "worsening": 339
+    },
+    "test": {
+      "improving": 226,
+      "stable": 954,
+      "worsening": 320
+    },
+    "shifted": {
+      "improving": 230,
+      "stable": 528,
+      "worsening": 242
+    }
+  },
+  "data_sha256": {
+    "cohort_inputs.csv": "8d18732be43b40afae5ecf8cfdbb75aeae062e114c55787a4ecf2ec0bf055a2f",
+    "cohort_followups.csv": "af94a54b6f840386f50d8eab6b60c65b9acb13598ac2eb677d35af0a04f45947"
+  },
+  "selected_model": "integrated_balanced_regularized",
+  "numeric_fields": [
+    "epds_latest",
+    "epds_previous",
+    "epds_change",
+    "epds_previous_age_days",
+    "phq9_latest",
+    "phq9_previous",
+    "phq9_change",
+    "phq9_latest_age_days",
+    "mood_current",
+    "mood_prior",
+    "mood_days_current",
+    "mood_days_prior",
+    "sleep_minutes_current",
+    "sleep_minutes_prior",
+    "sleep_minutes_days_current",
+    "sleep_minutes_days_prior",
+    "sleep_quality_current",
+    "sleep_quality_prior",
+    "sleep_quality_days_current",
+    "sleep_quality_days_prior",
+    "energy_current",
+    "energy_prior",
+    "social_support_current",
+    "social_support_prior",
+    "text_distress_days_current",
+    "text_distress_days_prior",
+    "text_analyzed_days_current",
+    "text_analyzed_days_prior"
+  ],
+  "selection": "Fit partition only. Highest macro-F1 on eligible development participants after safety and screening priority exclusions.",
+  "selection_metrics": {
+    "screen_history": {
+      "n": 615,
+      "accuracy": 0.6032520325203252,
+      "macro_f1": 0.2902380259893213,
+      "confusion_matrix": [
+        [
+          0,
+          75,
+          0
+        ],
+        [
+          0,
+          359,
+          17
+        ],
+        [
+          0,
+          152,
+          12
+        ]
+      ],
+      "classes": {
+        "improving": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 75
+        },
+        "stable": {
+          "precision": 0.6126279863481229,
+          "recall": 0.9547872340425532,
+          "f1": 0.7463617463617463,
+          "support": 376
+        },
+        "worsening": {
+          "precision": 0.41379310344827586,
+          "recall": 0.07317073170731707,
+          "f1": 0.12435233160621761,
+          "support": 164
+        }
+      }
+    },
+    "integrated_shallow": {
+      "n": 615,
+      "accuracy": 0.6130081300813008,
+      "macro_f1": 0.3086068283112618,
+      "confusion_matrix": [
+        [
+          0,
+          75,
+          0
+        ],
+        [
+          1,
+          360,
+          15
+        ],
+        [
+          1,
+          146,
+          17
+        ]
+      ],
+      "classes": {
+        "improving": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 75
+        },
+        "stable": {
+          "precision": 0.6196213425129088,
+          "recall": 0.9574468085106383,
+          "f1": 0.7523510971786834,
+          "support": 376
+        },
+        "worsening": {
+          "precision": 0.53125,
+          "recall": 0.10365853658536585,
+          "f1": 0.17346938775510204,
+          "support": 164
+        }
+      }
+    },
+    "integrated_balanced": {
+      "n": 615,
+      "accuracy": 0.4113821138211382,
+      "macro_f1": 0.38566887262364985,
+      "confusion_matrix": [
+        [
+          29,
+          33,
+          13
+        ],
+        [
+          76,
+          131,
+          169
+        ],
+        [
+          20,
+          51,
+          93
+        ]
+      ],
+      "classes": {
+        "improving": {
+          "precision": 0.232,
+          "recall": 0.38666666666666666,
+          "f1": 0.29,
+          "support": 75
+        },
+        "stable": {
+          "precision": 0.6093023255813953,
+          "recall": 0.3484042553191489,
+          "f1": 0.4433164128595601,
+          "support": 376
+        },
+        "worsening": {
+          "precision": 0.3381818181818182,
+          "recall": 0.5670731707317073,
+          "f1": 0.42369020501138954,
+          "support": 164
+        }
+      }
+    },
+    "integrated_balanced_regularized": {
+      "n": 615,
+      "accuracy": 0.3983739837398374,
+      "macro_f1": 0.388971700639603,
+      "confusion_matrix": [
+        [
+          39,
+          22,
+          14
+        ],
+        [
+          91,
+          103,
+          182
+        ],
+        [
+          26,
+          35,
+          103
+        ]
+      ],
+      "classes": {
+        "improving": {
+          "precision": 0.25,
+          "recall": 0.52,
+          "f1": 0.33766233766233766,
+          "support": 75
+        },
+        "stable": {
+          "precision": 0.64375,
+          "recall": 0.27393617021276595,
+          "f1": 0.3843283582089552,
+          "support": 376
+        },
+        "worsening": {
+          "precision": 0.34448160535117056,
+          "recall": 0.6280487804878049,
+          "f1": 0.4449244060475162,
+          "support": 164
+        }
+      }
+    }
+  },
+  "evaluation": {
+    "test": {
+      "portable_probability_max_abs_error": 0.0,
+      "slices": {
+        "all_paired": {
+          "coverage": 1.0,
+          "trained_model": {
+            "n": 1500,
+            "accuracy": 0.39866666666666667,
+            "macro_f1": 0.40086780823909063,
+            "confusion_matrix": [
+              [
+                149,
+                45,
+                32
+              ],
+              [
+                368,
+                251,
+                335
+              ],
+              [
+                52,
+                70,
+                198
+              ]
+            ],
+            "classes": {
+              "improving": {
+                "precision": 0.2618629173989455,
+                "recall": 0.6592920353982301,
+                "f1": 0.37484276729559746,
+                "support": 226
+              },
+              "stable": {
+                "precision": 0.6857923497267759,
+                "recall": 0.2631027253668763,
+                "f1": 0.3803030303030303,
+                "support": 954
+              },
+              "worsening": {
+                "precision": 0.3504424778761062,
+                "recall": 0.61875,
+                "f1": 0.44745762711864406,
+                "support": 320
+              }
+            }
+          },
+          "always_stable": {
+            "n": 1500,
+            "accuracy": 0.636,
+            "macro_f1": 0.25916870415647925,
+            "confusion_matrix": [
+              [
+                0,
+                226,
+                0
+              ],
+              [
+                0,
+                954,
+                0
+              ],
+              [
+                0,
+                320,
+                0
+              ]
+            ],
+            "classes": {
+              "improving": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 226
+              },
+              "stable": {
+                "precision": 0.636,
+                "recall": 1.0,
+                "f1": 0.7775061124694377,
+                "support": 954
+              },
+              "worsening": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 320
+              }
+            }
+          },
+          "repeat_recent_epds_change": {
+            "n": 1500,
+            "accuracy": 0.5833333333333334,
+            "macro_f1": 0.30284393333379106,
+            "confusion_matrix": [
+              [
+                11,
+                196,
+                19
+              ],
+              [
+                62,
+                844,
+                48
+              ],
+              [
+                10,
+                290,
+                20
+              ]
+            ],
+            "classes": {
+              "improving": {
+                "precision": 0.13253012048192772,
+                "recall": 0.048672566371681415,
+                "f1": 0.07119741100323625,
+                "support": 226
+              },
+              "stable": {
+                "precision": 0.6345864661654136,
+                "recall": 0.8846960167714885,
+                "f1": 0.7390542907180385,
+                "support": 954
+              },
+              "worsening": {
+                "precision": 0.22988505747126436,
+                "recall": 0.0625,
+                "f1": 0.09828009828009827,
+                "support": 320
+              }
+            }
+          }
+        },
+        "runtime_input_eligible": {
+          "coverage": 0.49066666666666664,
+          "trained_model": {
+            "n": 736,
+            "accuracy": 0.4157608695652174,
+            "macro_f1": 0.39403775139072744,
+            "confusion_matrix": [
+              [
+                39,
+                18,
+                15
+              ],
+              [
+                136,
+                151,
+                203
+              ],
+              [
+                20,
+                38,
+                116
+              ]
+            ],
+            "classes": {
+              "improving": {
+                "precision": 0.2,
+                "recall": 0.5416666666666666,
+                "f1": 0.29213483146067415,
+                "support": 72
+              },
+              "stable": {
+                "precision": 0.7294685990338164,
+                "recall": 0.3081632653061224,
+                "f1": 0.4332855093256815,
+                "support": 490
+              },
+              "worsening": {
+                "precision": 0.3473053892215569,
+                "recall": 0.6666666666666666,
+                "f1": 0.4566929133858268,
+                "support": 174
+              }
+            }
+          },
+          "always_stable": {
+            "n": 736,
+            "accuracy": 0.6657608695652174,
+            "macro_f1": 0.26644915715062534,
+            "confusion_matrix": [
+              [
+                0,
+                72,
+                0
+              ],
+              [
+                0,
+                490,
+                0
+              ],
+              [
+                0,
+                174,
+                0
+              ]
+            ],
+            "classes": {
+              "improving": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 72
+              },
+              "stable": {
+                "precision": 0.6657608695652174,
+                "recall": 1.0,
+                "f1": 0.799347471451876,
+                "support": 490
+              },
+              "worsening": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 174
+              }
+            }
+          },
+          "repeat_recent_epds_change": {
+            "n": 736,
+            "accuracy": 0.5760869565217391,
+            "macro_f1": 0.3307410260749693,
+            "confusion_matrix": [
+              [
+                8,
+                58,
+                6
+              ],
+              [
+                59,
+                398,
+                33
+              ],
+              [
+                9,
+                147,
+                18
+              ]
+            ],
+            "classes": {
+              "improving": {
+                "precision": 0.10526315789473684,
+                "recall": 0.1111111111111111,
+                "f1": 0.10810810810810811,
+                "support": 72
+              },
+              "stable": {
+                "precision": 0.6600331674958541,
+                "recall": 0.8122448979591836,
+                "f1": 0.7282708142726441,
+                "support": 490
+              },
+              "worsening": {
+                "precision": 0.3157894736842105,
+                "recall": 0.10344827586206896,
+                "f1": 0.15584415584415584,
+                "support": 174
+              }
+            }
+          }
+        },
+        "suggestion_priority_eligible": {
+          "coverage": 0.4126666666666667,
+          "trained_model": {
+            "n": 619,
+            "accuracy": 0.42649434571890144,
+            "macro_f1": 0.40826083350507153,
+            "confusion_matrix": [
+              [
+                35,
+                15,
+                12
+              ],
+              [
+                102,
+                129,
+                180
+              ],
+              [
+                14,
+                32,
+                100
+              ]
+            ],
+            "classes": {
+              "improving": {
+                "precision": 0.23178807947019867,
+                "recall": 0.5645161290322581,
+                "f1": 0.3286384976525822,
+                "support": 62
+              },
+              "stable": {
+                "precision": 0.7329545454545454,
+                "recall": 0.31386861313868614,
+                "f1": 0.4395229982964225,
+                "support": 411
+              },
+              "worsening": {
+                "precision": 0.3424657534246575,
+                "recall": 0.684931506849315,
+                "f1": 0.45662100456621,
+                "support": 146
+              }
+            }
+          },
+          "always_stable": {
+            "n": 619,
+            "accuracy": 0.6639741518578353,
+            "macro_f1": 0.26601941747572816,
+            "confusion_matrix": [
+              [
+                0,
+                62,
+                0
+              ],
+              [
+                0,
+                411,
+                0
+              ],
+              [
+                0,
+                146,
+                0
+              ]
+            ],
+            "classes": {
+              "improving": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 62
+              },
+              "stable": {
+                "precision": 0.6639741518578353,
+                "recall": 1.0,
+                "f1": 0.7980582524271844,
+                "support": 411
+              },
+              "worsening": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 146
+              }
+            }
+          },
+          "repeat_recent_epds_change": {
+            "n": 619,
+            "accuracy": 0.5767366720516963,
+            "macro_f1": 0.3309451920864964,
+            "confusion_matrix": [
+              [
+                8,
+                48,
+                6
+              ],
+              [
+                48,
+                336,
+                27
+              ],
+              [
+                8,
+                125,
+                13
+              ]
+            ],
+            "classes": {
+              "improving": {
+                "precision": 0.125,
+                "recall": 0.12903225806451613,
+                "f1": 0.12698412698412698,
+                "support": 62
+              },
+              "stable": {
+                "precision": 0.6601178781925344,
+                "recall": 0.8175182481751825,
+                "f1": 0.7304347826086957,
+                "support": 411
+              },
+              "worsening": {
+                "precision": 0.2826086956521739,
+                "recall": 0.08904109589041095,
+                "f1": 0.13541666666666666,
+                "support": 146
+              }
+            }
+          }
+        }
+      }
+    },
+    "shifted": {
+      "portable_probability_max_abs_error": 0.0,
+      "slices": {
+        "all_paired": {
+          "coverage": 1.0,
+          "trained_model": {
+            "n": 1000,
+            "accuracy": 0.391,
+            "macro_f1": 0.39322058221024964,
+            "confusion_matrix": [
+              [
+                139,
+                38,
+                53
+              ],
+              [
+                179,
+                139,
+                210
+              ],
+              [
+                69,
+                60,
+                113
+              ]
+            ],
+            "classes": {
+              "improving": {
+                "precision": 0.35917312661498707,
+                "recall": 0.6043478260869565,
+                "f1": 0.4505672609400324,
+                "support": 230
+              },
+              "stable": {
+                "precision": 0.5864978902953587,
+                "recall": 0.26325757575757575,
+                "f1": 0.3633986928104575,
+                "support": 528
+              },
+              "worsening": {
+                "precision": 0.300531914893617,
+                "recall": 0.4669421487603306,
+                "f1": 0.3656957928802589,
+                "support": 242
+              }
+            }
+          },
+          "always_stable": {
+            "n": 1000,
+            "accuracy": 0.528,
+            "macro_f1": 0.23036649214659685,
+            "confusion_matrix": [
+              [
+                0,
+                230,
+                0
+              ],
+              [
+                0,
+                528,
+                0
+              ],
+              [
+                0,
+                242,
+                0
+              ]
+            ],
+            "classes": {
+              "improving": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 230
+              },
+              "stable": {
+                "precision": 0.528,
+                "recall": 1.0,
+                "f1": 0.6910994764397905,
+                "support": 528
+              },
+              "worsening": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 242
+              }
+            }
+          },
+          "repeat_recent_epds_change": {
+            "n": 1000,
+            "accuracy": 0.501,
+            "macro_f1": 0.278633131574308,
+            "confusion_matrix": [
+              [
+                10,
+                210,
+                10
+              ],
+              [
+                31,
+                477,
+                20
+              ],
+              [
+                15,
+                213,
+                14
+              ]
+            ],
+            "classes": {
+              "improving": {
+                "precision": 0.17857142857142858,
+                "recall": 0.043478260869565216,
+                "f1": 0.06993006993006994,
+                "support": 230
+              },
+              "stable": {
+                "precision": 0.53,
+                "recall": 0.9034090909090909,
+                "f1": 0.6680672268907563,
+                "support": 528
+              },
+              "worsening": {
+                "precision": 0.3181818181818182,
+                "recall": 0.05785123966942149,
+                "f1": 0.0979020979020979,
+                "support": 242
+              }
+            }
+          }
+        },
+        "runtime_input_eligible": {
+          "coverage": 0.478,
+          "trained_model": {
+            "n": 478,
+            "accuracy": 0.3577405857740586,
+            "macro_f1": 0.3592152984516672,
+            "confusion_matrix": [
+              [
+                40,
+                17,
+                26
+              ],
+              [
+                71,
+                71,
+                132
+              ],
+              [
+                23,
+                38,
+                60
+              ]
+            ],
+            "classes": {
+              "improving": {
+                "precision": 0.29850746268656714,
+                "recall": 0.4819277108433735,
+                "f1": 0.3686635944700461,
+                "support": 83
+              },
+              "stable": {
+                "precision": 0.5634920634920635,
+                "recall": 0.2591240875912409,
+                "f1": 0.355,
+                "support": 274
+              },
+              "worsening": {
+                "precision": 0.27522935779816515,
+                "recall": 0.49586776859504134,
+                "f1": 0.35398230088495575,
+                "support": 121
+              }
+            }
+          },
+          "always_stable": {
+            "n": 478,
+            "accuracy": 0.5732217573221757,
+            "macro_f1": 0.2429078014184397,
+            "confusion_matrix": [
+              [
+                0,
+                83,
+                0
+              ],
+              [
+                0,
+                274,
+                0
+              ],
+              [
+                0,
+                121,
+                0
+              ]
+            ],
+            "classes": {
+              "improving": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 83
+              },
+              "stable": {
+                "precision": 0.5732217573221757,
+                "recall": 1.0,
+                "f1": 0.7287234042553191,
+                "support": 274
+              },
+              "worsening": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 121
+              }
+            }
+          },
+          "repeat_recent_epds_change": {
+            "n": 478,
+            "accuracy": 0.5292887029288703,
+            "macro_f1": 0.32,
+            "confusion_matrix": [
+              [
+                7,
+                72,
+                4
+              ],
+              [
+                27,
+                234,
+                13
+              ],
+              [
+                13,
+                96,
+                12
+              ]
+            ],
+            "classes": {
+              "improving": {
+                "precision": 0.14893617021276595,
+                "recall": 0.08433734939759036,
+                "f1": 0.1076923076923077,
+                "support": 83
+              },
+              "stable": {
+                "precision": 0.582089552238806,
+                "recall": 0.8540145985401459,
+                "f1": 0.6923076923076923,
+                "support": 274
+              },
+              "worsening": {
+                "precision": 0.41379310344827586,
+                "recall": 0.09917355371900827,
+                "f1": 0.16,
+                "support": 121
+              }
+            }
+          }
+        },
+        "suggestion_priority_eligible": {
+          "coverage": 0.409,
+          "trained_model": {
+            "n": 409,
+            "accuracy": 0.3422982885085575,
+            "macro_f1": 0.3407779214132984,
+            "confusion_matrix": [
+              [
+                28,
+                12,
+                25
+              ],
+              [
+                58,
+                58,
+                123
+              ],
+              [
+                18,
+                33,
+                54
+              ]
+            ],
+            "classes": {
+              "improving": {
+                "precision": 0.2692307692307692,
+                "recall": 0.4307692307692308,
+                "f1": 0.33136094674556216,
+                "support": 65
+              },
+              "stable": {
+                "precision": 0.5631067961165048,
+                "recall": 0.24267782426778242,
+                "f1": 0.3391812865497076,
+                "support": 239
+              },
+              "worsening": {
+                "precision": 0.26732673267326734,
+                "recall": 0.5142857142857142,
+                "f1": 0.3517915309446254,
+                "support": 105
+              }
+            }
+          },
+          "always_stable": {
+            "n": 409,
+            "accuracy": 0.5843520782396088,
+            "macro_f1": 0.24588477366255143,
+            "confusion_matrix": [
+              [
+                0,
+                65,
+                0
+              ],
+              [
+                0,
+                239,
+                0
+              ],
+              [
+                0,
+                105,
+                0
+              ]
+            ],
+            "classes": {
+              "improving": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 65
+              },
+              "stable": {
+                "precision": 0.5843520782396088,
+                "recall": 1.0,
+                "f1": 0.7376543209876543,
+                "support": 239
+              },
+              "worsening": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "support": 105
+              }
+            }
+          },
+          "repeat_recent_epds_change": {
+            "n": 409,
+            "accuracy": 0.5378973105134475,
+            "macro_f1": 0.30809680646103765,
+            "confusion_matrix": [
+              [
+                2,
+                59,
+                4
+              ],
+              [
+                23,
+                206,
+                10
+              ],
+              [
+                9,
+                84,
+                12
+              ]
+            ],
+            "classes": {
+              "improving": {
+                "precision": 0.058823529411764705,
+                "recall": 0.03076923076923077,
+                "f1": 0.04040404040404041,
+                "support": 65
+              },
+              "stable": {
+                "precision": 0.5902578796561605,
+                "recall": 0.8619246861924686,
+                "f1": 0.7006802721088435,
+                "support": 239
+              },
+              "worsening": {
+                "precision": 0.46153846153846156,
+                "recall": 0.11428571428571428,
+                "f1": 0.183206106870229,
+                "support": 105
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "limitations": [
+    "All index observations and follow-up EPDS values are generated by the documented M4 simulator.",
+    "The test and shifted partitions are participant-, date- and feature-window-isolated. They remain simulator evaluations.",
+    "Input-eligible metrics use the portable backend input gate. The suggestion priority subset also excludes safety and elevated PHQ-9.",
+    "The actual exercise decision separately requires an observed need. The simulator stores aggregates and does not evaluate that action.",
+    "Four points is a research classification convention. Clinical validity requires independent real paired follow-ups."
+  ]
+}

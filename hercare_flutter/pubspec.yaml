@@ -63,7 +63,6 @@ flutter:
     - assets/audio/breathing/
     - assets/practice_voice.json
     - assets/audio/practice/
-    - assets/m4/
     # Nunito (SIL Open Font License, see google_fonts/OFL.txt), bundled so the
     # app font works offline; google_fonts loads these files instead of
     # downloading them.
